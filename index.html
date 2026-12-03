@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tết Đinh Mùi 2027 - Đếm Ngược & Hái Lộc Đầu Năm</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
 
+  <header class="top-bar">
+    <div class="brand">🧧 TẾT ĐINH MÙI 2027</div>
+    <div class="controls">
+      <button id="burstNowBtn" class="glass-btn" title="Bắn pháo hoa ngay">✨ Bắn pháo</button>
+      <button id="toggleFireworks" class="glass-btn" title="Bật/Tắt hiệu ứng">🎆 Hiệu ứng: BẬT</button>
+      <button id="toggleMusic" class="glass-btn" title="Bật/Tắt nhạc Tết">🎵 Nhạc Tết: TẮT</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="glass-card countdown-section">
+      <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
+      <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Ngày</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Giờ</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Phút</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Giây</small>
+        </div>
+      </div>
+
+      <p id="tetStatus" class="status-text">Chúc bạn một năm mới bứt phá, học đâu trúng đó, tiền vào như nước!</p>
+    </section>
+
+    <section class="glass-card lixi-section">
+      <h2>🧧 Gieo Quẻ & Bốc Bao Lì Xì May Mắn</h2>
+      <p class="desc">Nhập tên của bạn rồi chọn 1 phong bao bên dưới để mở quẻ đầu năm 2027:</p>
+
+      <div class="input-group">
+        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn (VD: Minh Khôi)..." maxlength="30" />
+      </div>
+
+      <div class="envelopes-grid" id="envelopesGrid">
+        <div class="envelope" data-index="0"><span>LỘC</span></div>
+        <div class="envelope" data-index="1"><span>PHÚC</span></div>
+        <div class="envelope" data-index="2"><span>THỌ</span></div>
+        <div class="envelope" data-index="3"><span>TÀI</span></div>
+        <div class="envelope" data-index="4"><span>AN</span></div>
+        <div class="envelope" data-index="5"><span>ĐẠT</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <button id="closeModal" class="close-btn">&times;</button>
+      <div class="badge">QUẺ ĐẦU NĂM 2027</div>
+      <h3 id="modalGreeting">Chúc mừng năm mới!</h3>
+      <p id="modalFortune" class="fortune-text"></p>
+
+      <div class="lucky-box">
+        <span>Lộc may mắn ngẫu nhiên:</span>
+        <strong id="luckyAmount">5.000 VNĐ</strong>
+      </div>
+
+      <!-- Khu vực QR: Không có QR mặc định, chỉ có nút tải QR lên -->
+      <div class="qr-section">
+        <p id="qrLabel" class="qr-note">Chưa có mã QR nào được tải lên. Bấm nút bên dưới để đưa mã QR của bạn lên:</p>
+        <div id="qrPlaceholder" class="qr-placeholder">Chưa có QR</div>
+        <img id="vietQrImg" class="hidden" src="" alt="Mã QR Lì Xì" />
+
+        <div class="qr-upload-box">
+          <label for="customQrInput" class="upload-btn">📤 Tải QR của bạn lên</label>
+          <input type="file" id="customQrInput" accept="image/*" hidden />
+          <button id="removeQrBtn" class="mini-btn hidden" type="button">🗑 Gỡ QR</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="downloadCardBtn" class="primary-btn">📸 Tải Thiệp Chúc Tết</button>
+        <button id="retryBtn" class="glass-btn">🔄 Bốc Lại</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="cardExportCanvas" width="800" height="500" style="display:none;"></canvas>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/01/05/audio_4625115355.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
