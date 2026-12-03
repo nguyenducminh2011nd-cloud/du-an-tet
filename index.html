@@ -13,14 +13,13 @@
   <header class="top-bar">
     <div class="brand">🧧 TẾT ĐINH MÙI 2027</div>
     <div class="controls">
-      <button id="burstNowBtn" class="glass-btn" title="Bắn pháo hoa ngay">✨ Bắn pháo</button>
-      <button id="toggleFireworks" class="glass-btn" title="Bật/Tắt hiệu ứng">🎆 Hiệu ứng: BẬT</button>
-      <button id="toggleMusic" class="glass-btn" title="Bật/Tắt nhạc Tết">🎵 Nhạc Tết: TẮT</button>
+      <button id="burstNowBtn" class="glass-btn" type="button" title="Bắn pháo hoa ngay">✨ Bắn pháo</button>
+      <button id="toggleFireworks" class="glass-btn" type="button" title="Bật/Tắt hiệu ứng">🎆 Hiệu ứng: BẬT</button>
+      <button id="toggleMusic" class="glass-btn" type="button" title="Bật/Tắt nhạc Tết">🎵 Nhạc Tết: TẮT</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Khu vực Đếm Ngược -->
     <section class="glass-card countdown-section">
       <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
       <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
@@ -47,7 +46,6 @@
       <p id="tetStatus" class="status-text">Chúc năm mới 2027 rực rỡ, vạn sự hanh thông, khởi đầu thuận lợi!</p>
     </section>
 
-    <!-- Khu vực Hình Ảnh Tết & Lời Chúc Trên Màn Hình Chính -->
     <section class="glass-card showcase-section">
       <div class="showcase-header">
         <h2>🌸 Góc Xuân & Lời Chúc Đầu Năm</h2>
@@ -63,37 +61,38 @@
         </div>
 
         <div class="wish-box">
-          <span id="slideTag" class="wish-tag">XUÂN ĐINH MÙI 2027</span>
-          <h3 id="slideTitle">Sắc Đào Rực Rỡ</h3>
-          <p id="slideWish" class="slide-wish-text"></p>
+          <div>
+            <span id="slideTag" class="wish-tag">XUÂN ĐINH MÙI 2027</span>
+            <h3 id="slideTitle">Sắc Đào Rực Rỡ</h3>
+            <p id="slideWish" class="slide-wish-text"></p>
+          </div>
           <div class="dots" id="slideDots"></div>
         </div>
       </div>
     </section>
 
-    <!-- Khu vực Bốc Lì Xì & Gieo Quẻ -->
     <section class="glass-card lixi-section">
       <h2>🧧 Gieo Quẻ & Bốc Bao Lì Xì May Mắn</h2>
       <p class="desc">Nhập tên của bạn rồi chọn 1 phong bao bên dưới để mở quẻ đầu năm 2027:</p>
 
       <div class="input-group">
-        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn (VD: Đức Minh)..." maxlength="30" />
+        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn..." maxlength="30" />
       </div>
 
       <div class="envelopes-grid" id="envelopesGrid">
-        <div class="envelope" data-index="0"><span>LỘC</span></div>
-        <div class="envelope" data-index="1"><span>PHÚC</span></div>
-        <div class="envelope" data-index="2"><span>TÀI</span></div>
-        <div class="envelope" data-index="3"><span>TRÍ</span></div>
-        <div class="envelope" data-index="4"><span>AN</span></div>
-        <div class="envelope" data-index="5"><span>ĐẠT</span></div>
+        <button class="envelope" type="button" data-index="0"><span>LỘC</span></button>
+        <button class="envelope" type="button" data-index="1"><span>PHÚC</span></button>
+        <button class="envelope" type="button" data-index="2"><span>TÀI</span></button>
+        <button class="envelope" type="button" data-index="3"><span>TRÍ</span></button>
+        <button class="envelope" type="button" data-index="4"><span>AN</span></button>
+        <button class="envelope" type="button" data-index="5"><span>ĐẠT</span></button>
       </div>
     </section>
   </main>
 
   <div id="resultModal" class="modal hidden">
     <div class="modal-content glass-card">
-      <button id="closeModal" class="close-btn">&times;</button>
+      <button id="closeModal" class="close-btn" type="button">&times;</button>
       <div class="badge" id="modalBadge">QUẺ ĐẦU NĂM 2027</div>
       <h3 id="modalGreeting">Chúc mừng năm mới!</h3>
       <p id="modalFortune" class="fortune-text"></p>
@@ -103,7 +102,6 @@
         <strong id="luckyAmount">5.000 VNĐ</strong>
       </div>
 
-      <!-- Khu vực QR: Không có QR mặc định, chỉ có nút tải QR lên -->
       <div class="qr-section">
         <p id="qrLabel" class="qr-note">Chưa có mã QR nào được tải lên. Bấm nút bên dưới để đưa mã QR của bạn lên:</p>
         <div id="qrPlaceholder" class="qr-placeholder">Chưa có QR</div>
@@ -117,8 +115,8 @@
       </div>
 
       <div class="modal-actions">
-        <button id="downloadCardBtn" class="primary-btn">📸 Tải Thiệp Chúc Tết</button>
-        <button id="retryBtn" class="glass-btn">🔄 Bốc Lại</button>
+        <button id="downloadCardBtn" class="primary-btn" type="button">📸 Tải Thiệp Chúc Tết</button>
+        <button id="retryBtn" class="glass-btn" type="button">🔄 Bốc Lại</button>
       </div>
     </div>
   </div>
