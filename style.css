@@ -4,7 +4,7 @@
   --red-deep: #7a0910;
   --gold: #ffd166;
   --gold-bright: #ffe699;
-  --glass-bg: rgba(45, 8, 12, 0.58);
+  --glass-bg: rgba(45, 8, 12, 0.62);
   --glass-border: rgba(255, 209, 102, 0.28);
   --text-light: #fff8eb;
 }
@@ -30,7 +30,7 @@ body {
   width: 100%;
   height: 100%;
   z-index: 0;
-  cursor: pointer;
+  pointer-events: none;
 }
 
 .top-bar {
@@ -60,7 +60,7 @@ body {
 }
 
 .glass-btn {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
   border: 1px solid var(--glass-border);
   color: var(--text-light);
   padding: 8px 14px;
@@ -73,7 +73,7 @@ body {
 }
 
 .glass-btn:hover {
-  background: rgba(255, 209, 102, 0.2);
+  background: rgba(255, 209, 102, 0.22);
   border-color: var(--gold);
 }
 
@@ -86,11 +86,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  pointer-events: none;
 }
 
 .glass-card {
-  pointer-events: auto;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
@@ -151,7 +149,6 @@ body {
   color: #f8e5c2;
 }
 
-/* Khu vực Hình Ảnh Tết & Lời Chúc Trên Màn Hình Chính */
 .showcase-header {
   display: flex;
   justify-content: space-between;
@@ -184,7 +181,7 @@ body {
   overflow: hidden;
   border: 1.5px solid rgba(255, 209, 102, 0.45);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  background: #1c0508;
+  background: #23060a;
 }
 
 #tetSceneCanvas {
@@ -253,7 +250,6 @@ body {
   background: var(--gold);
 }
 
-/* Khu vực Bốc Lì Xì */
 .lixi-section h2 {
   color: var(--gold);
   font-size: 1.4rem;
@@ -304,6 +300,7 @@ body {
   position: relative;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
 }
 
 .envelope::before {
@@ -319,6 +316,8 @@ body {
 }
 
 .envelope span {
+  position: relative;
+  z-index: 1;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -384,3 +383,142 @@ body {
 }
 
 .badge {
+  display: inline-block;
+  background: rgba(255, 209, 102, 0.18);
+  color: var(--gold);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-content h3 {
+  color: var(--gold-bright);
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.fortune-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  color: #fff3e0;
+}
+
+.lucky-box {
+  background: rgba(255, 209, 102, 0.12);
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.lucky-box span {
+  display: block;
+  font-size: 0.8rem;
+  color: #e6ccb2;
+}
+
+.lucky-box strong {
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.qr-placeholder {
+  width: 150px;
+  height: 150px;
+  margin: 8px auto 10px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(255, 209, 102, 0.45);
+  background: rgba(0, 0, 0, 0.25);
+  color: #e6ccb2;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-section img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  background: #fff;
+  padding: 4px;
+  margin: 8px auto 10px;
+  display: block;
+}
+
+.qr-note {
+  font-size: 0.8rem;
+  color: #e6ccb2;
+}
+
+.qr-upload-box {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.upload-btn {
+  display: inline-block;
+  background: rgba(255, 209, 102, 0.16);
+  border: 1px dashed var(--gold);
+  color: var(--gold-bright);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.upload-btn:hover {
+  background: rgba(255, 209, 102, 0.28);
+}
+
+.mini-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8e5c2;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--gold), #ff9f1c);
+  color: #2b060a;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .wish-box {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+  .envelopes-grid { grid-template-columns: repeat(2, 1fr); }
+}
