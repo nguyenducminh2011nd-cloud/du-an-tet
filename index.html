@@ -20,6 +20,7 @@
   </header>
 
   <main class="container">
+    <!-- Khu vực Đếm Ngược -->
     <section class="glass-card countdown-section">
       <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
       <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
@@ -43,22 +44,47 @@
         </div>
       </div>
 
-      <p id="tetStatus" class="status-text">Chúc bạn một năm mới bứt phá, học đâu trúng đó, tiền vào như nước!</p>
+      <p id="tetStatus" class="status-text">Chúc năm mới 2027 rực rỡ, vạn sự hanh thông, khởi đầu thuận lợi!</p>
     </section>
 
+    <!-- Khu vực Hình Ảnh Tết & Lời Chúc Trên Màn Hình Chính -->
+    <section class="glass-card showcase-section">
+      <div class="showcase-header">
+        <h2>🌸 Góc Xuân & Lời Chúc Đầu Năm</h2>
+        <div class="showcase-nav">
+          <button id="prevSlideBtn" class="glass-btn" type="button">◀ Trước</button>
+          <button id="nextSlideBtn" class="glass-btn" type="button">Sau ▶</button>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="art-frame">
+          <canvas id="tetSceneCanvas" width="520" height="300"></canvas>
+        </div>
+
+        <div class="wish-box">
+          <span id="slideTag" class="wish-tag">XUÂN ĐINH MÙI 2027</span>
+          <h3 id="slideTitle">Sắc Đào Rực Rỡ</h3>
+          <p id="slideWish" class="slide-wish-text"></p>
+          <div class="dots" id="slideDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực Bốc Lì Xì & Gieo Quẻ -->
     <section class="glass-card lixi-section">
       <h2>🧧 Gieo Quẻ & Bốc Bao Lì Xì May Mắn</h2>
       <p class="desc">Nhập tên của bạn rồi chọn 1 phong bao bên dưới để mở quẻ đầu năm 2027:</p>
 
       <div class="input-group">
-        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn (VD: Minh Khôi)..." maxlength="30" />
+        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn (VD: Đức Minh)..." maxlength="30" />
       </div>
 
       <div class="envelopes-grid" id="envelopesGrid">
         <div class="envelope" data-index="0"><span>LỘC</span></div>
         <div class="envelope" data-index="1"><span>PHÚC</span></div>
-        <div class="envelope" data-index="2"><span>THỌ</span></div>
-        <div class="envelope" data-index="3"><span>TÀI</span></div>
+        <div class="envelope" data-index="2"><span>TÀI</span></div>
+        <div class="envelope" data-index="3"><span>TRÍ</span></div>
         <div class="envelope" data-index="4"><span>AN</span></div>
         <div class="envelope" data-index="5"><span>ĐẠT</span></div>
       </div>
@@ -68,7 +94,7 @@
   <div id="resultModal" class="modal hidden">
     <div class="modal-content glass-card">
       <button id="closeModal" class="close-btn">&times;</button>
-      <div class="badge">QUẺ ĐẦU NĂM 2027</div>
+      <div class="badge" id="modalBadge">QUẺ ĐẦU NĂM 2027</div>
       <h3 id="modalGreeting">Chúc mừng năm mới!</h3>
       <p id="modalFortune" class="fortune-text"></p>
 
