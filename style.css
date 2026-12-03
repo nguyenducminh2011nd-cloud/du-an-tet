@@ -4,7 +4,7 @@
   --red-deep: #7a0910;
   --gold: #ffd166;
   --gold-bright: #ffe699;
-  --glass-bg: rgba(45, 8, 12, 0.55);
+  --glass-bg: rgba(45, 8, 12, 0.58);
   --glass-border: rgba(255, 209, 102, 0.28);
   --text-light: #fff8eb;
 }
@@ -80,7 +80,7 @@ body {
 .container {
   position: relative;
   z-index: 2;
-  max-width: 900px;
+  max-width: 920px;
   margin: 10px auto 50px;
   padding: 0 16px;
   display: flex;
@@ -151,6 +151,109 @@ body {
   color: #f8e5c2;
 }
 
+/* Khu vực Hình Ảnh Tết & Lời Chúc Trên Màn Hình Chính */
+.showcase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.showcase-header h2 {
+  color: var(--gold);
+  font-size: 1.35rem;
+  text-align: left;
+}
+
+.showcase-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.art-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 209, 102, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  background: #1c0508;
+}
+
+#tetSceneCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wish-box {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 209, 102, 0.24);
+  border-radius: 18px;
+  padding: 20px 18px;
+  text-align: left;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wish-tag {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(255, 209, 102, 0.16);
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.wish-box h3 {
+  color: var(--gold-bright);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.slide-wish-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #fff5e4;
+  margin-bottom: 16px;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 209, 102, 0.25);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--gold);
+}
+
+/* Khu vực Bốc Lì Xì */
 .lixi-section h2 {
   color: var(--gold);
   font-size: 1.4rem;
@@ -281,133 +384,3 @@ body {
 }
 
 .badge {
-  display: inline-block;
-  background: rgba(255, 209, 102, 0.18);
-  color: var(--gold);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.modal-content h3 {
-  color: var(--gold-bright);
-  font-size: 1.35rem;
-  margin-bottom: 10px;
-}
-
-.fortune-text {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  margin-bottom: 16px;
-  color: #fff3e0;
-}
-
-.lucky-box {
-  background: rgba(255, 209, 102, 0.12);
-  border: 1px dashed var(--gold);
-  border-radius: 12px;
-  padding: 10px;
-  margin-bottom: 14px;
-}
-
-.lucky-box span {
-  display: block;
-  font-size: 0.8rem;
-  color: #e6ccb2;
-}
-
-.lucky-box strong {
-  font-size: 1.3rem;
-  color: var(--gold);
-}
-
-.qr-placeholder {
-  width: 150px;
-  height: 150px;
-  margin: 8px auto 10px;
-  border-radius: 12px;
-  border: 1.5px dashed rgba(255, 209, 102, 0.45);
-  background: rgba(0, 0, 0, 0.25);
-  color: #e6ccb2;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.qr-section img {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 2px solid var(--gold);
-  background: #fff;
-  padding: 4px;
-  margin: 8px auto 10px;
-  display: block;
-}
-
-.qr-note {
-  font-size: 0.8rem;
-  color: #e6ccb2;
-}
-
-.qr-upload-box {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.upload-btn {
-  display: inline-block;
-  background: rgba(255, 209, 102, 0.16);
-  border: 1px dashed var(--gold);
-  color: var(--gold-bright);
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.upload-btn:hover {
-  background: rgba(255, 209, 102, 0.28);
-}
-
-.mini-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #f8e5c2;
-  padding: 6px 10px;
-  border-radius: 10px;
-  font-size: 0.78rem;
-  cursor: pointer;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.primary-btn {
-  background: linear-gradient(135deg, var(--gold), #ff9f1c);
-  color: #2b060a;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-@media (max-width: 480px) {
-  .countdown-grid { grid-template-columns: repeat(2, 1fr); }
-  .envelopes-grid { grid-template-columns: repeat(2, 1fr); }
-}
