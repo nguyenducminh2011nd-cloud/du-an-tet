@@ -77,7 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const LUCKY_AMOUNTS = [1000, 2000, 5000, 6868, 8888, 9999, 10000];
 
-  // ================= 1. ĐẾM NGƯỢC TẾT 2027 =================
   function updateCountdown() {
     const now = Date.now();
     const diff = CONFIG.tetDate - now;
@@ -103,7 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateCountdown, 1000);
   updateCountdown();
 
-  // ================= 2. HÌNH ẢNH TẾT & LỜI CHÚC MÀN HÌNH CHÍNH =================
   const sceneCanvas = document.getElementById("tetSceneCanvas");
   const sceneCtx = sceneCanvas ? sceneCanvas.getContext("2d") : null;
   const slideTagEl = document.getElementById("slideTag");
@@ -275,7 +273,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   showSlide(0);
 
-  // ================= 3. BỐC LÌ XÌ, QR TÙY CHỈNH & THIỆP =================
   const modal = document.getElementById("resultModal");
   const vietQrImg = document.getElementById("vietQrImg");
   const qrPlaceholder = document.getElementById("qrPlaceholder");
@@ -411,21 +408,25 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fillText(line, x, y);
   }
 
-  // ================= 4. NHẠC NỀN, PHÁO HOA & HOA RƠI =================
   const bgMusic = document.getElementById("bgMusic");
   const toggleMusicBtn = document.getElementById("toggleMusic");
   let isPlaying = false;
 
-  toggleMusicBtn?.addEventListener("click", () => {
+  toggleMusicBtn?.addEventListener("click", async () => {
     if (!bgMusic) return;
-    if (isPlaying) {
-      bgMusic.pause();
-      toggleMusicBtn.textContent = "🎵 Nhạc Tết: TẮT";
+    if (!isPlaying) {
+      try {
+        await bgMusic.play();
+        isPlaying = true;
+        toggleMusicBtn.textContent = "🎵 Nhạc Tết: BẬT";
+      } catch (err) {
+        toggleMusicBtn.textContent = "🎵 Lỗi nguồn nhạc";
+      }
     } else {
-      bgMusic.play().catch(() => {});
-      toggleMusicBtn.textContent = "🎵 Nhạc Tết: BẬT";
+      bgMusic.pause();
+      isPlaying = false;
+      toggleMusicBtn.textContent = "🎵 Nhạc Tết: TẮT";
     }
-    isPlaying = !isPlaying;
   });
 
   const fwCanvas = document.getElementById("fireworksCanvas");
@@ -450,7 +451,7 @@ document.addEventListener("DOMContentLoaded", () => {
       petals.push({
         x: Math.random() * fwCanvas.width,
         y: Math.random() * fwCanvas.height,
-        r: Math.random() * 4 + 3,
+        r: Math.random() * 4.5 + 3,
         speedY: Math.random() * 1.1 + 0.6,
         speedX: Math.random() * 0.8 - 0.4,
         swing: Math.random() * Math.PI * 2,
@@ -471,36 +472,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("burstNowBtn")?.addEventListener("click", () => {
     if (!effectsEnabled || !fwCanvas) return;
-    launchBurst(Math.random() * fwCanvas.width * 0.6 + fwCanvas.width * 0.2, fwCanvas.height * 0.28);
+    launchBurst(Math.random() * fwCanvas.width * 0.6 + fwCanvas.width * 0.2, fwCanvas.height * 0.25);
   });
 
   function launchBurst(x, y) {
     if (!effectsEnabled) return;
-    const colors = ["#ffd166", "#ff4d6d", "#ff9f1c", "#06d6a0", "#ffffff"];
+    const colors = ["#ffd166", "#ff4d6d", "#ff9f1c", "#4dffb8", "#ffffff"];
     const color = colors[Math.floor(Math.random() * colors.length)];
-    for (let i = 0; i < 48; i++) {
-      const angle = (Math.PI * 2 * i) / 48;
-      const speed = Math.random() * 4.2 + 1.5;
+    for (let i = 0; i < 64; i++) {
+      const angle = (Math.PI * 2 * i) / 64;
+      const speed = Math.random() * 4.6 + 1.8;
       particles.push({
         x, y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         alpha: 1,
+        radius: Math.random() * 2.2 + 2.4,
         color
       });
     }
   }
 
   setInterval(() => {
-    if (effectsEnabled && fwCanvas && Math.random() < 0.65) {
-      launchBurst(Math.random() * fwCanvas.width, Math.random() * fwCanvas.height * 0.52);
+    if (effectsEnabled && fwCanvas && Math.random() < 0.8) {
+      launchBurst(
+        Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1,
+        Math.random() * fwCanvas.height * 0.45 + 50
+      );
     }
-  }, 1400);
+  }, 1100);
 
   function animateEffects() {
     if (fwCtx && fwCanvas) {
-      fwCtx.fillStyle = "rgba(22, 4, 6, 0.22)";
-      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
 
       if (effectsEnabled) {
         for (const pt of petals) {
@@ -526,18 +530,18 @@ document.addEventListener("DOMContentLoaded", () => {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.04;
-          p.alpha -= 0.016;
+          p.vy += 0.045;
+          p.alpha -= 0.015;
 
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
           }
 
-          fwCtx.globalAlpha = p.alpha;
+          fwCtx.globalAlpha = Math.max(0, p.alpha);
           fwCtx.fillStyle = p.color;
           fwCtx.beginPath();
-          fwCtx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+          fwCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           fwCtx.fill();
         }
         fwCtx.globalAlpha = 1;
