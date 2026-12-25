@@ -60,6 +60,7 @@
   let comboCount = 0;
   let lastDrawnFortune = null;
   let wallFilter = "all";
+  let previewUnlocked = false;
 
   // ---------- Web Audio nhẹ (không cần file mp3) ----------
   let audioCtx = null;
@@ -96,7 +97,6 @@
     osc.stop(now + 0.26);
   }
 
-  // Giai điệu pentatonic nhẹ kiểu nhạc xuân
   const NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33];
   let noteIdx = 0;
 
@@ -162,8 +162,7 @@
       tx: targetX,
       ty: targetY,
       vy: -11.5 - Math.random() * 3,
-      golden: goldenMode,
-      exploded: false
+      golden: goldenMode
     });
   }
 
@@ -253,7 +252,7 @@
   }
 
   document.addEventListener("click", (e) => {
-    if (e.target.closest("button, input, textarea, select, .card, .envelope-card")) return;
+    if (e.target.closest("button, input, textarea, select, .card, .envelope-card, .wish-item")) return;
     triggerComboBurst(e.clientX, e.clientY);
   });
 
@@ -408,7 +407,6 @@
     btnBurst.click();
   });
 
-  // Kiểm tra query khi mở từ link chia sẻ
   const params = new URLSearchParams(window.location.search);
   if (params.get("to") || params.get("msg")) {
     openEnvelope(
@@ -504,11 +502,31 @@
     a.click();
   });
 
-  // ---------- Bảng lời chúc treo cây ----------
+  // ---------- Cành đào treo lời chúc (mở lúc Giao thừa) ----------
   const WALL_KEY = "tet2027_wall_v1";
   const wallList = document.getElementById("wall-list");
   const wallForm = document.getElementById("wall-form");
   const wallFilters = document.getElementById("wall-filters");
+  const treeLockStatus = document.getElementById("tree-lock-status");
+  const btnPreviewTet = document.getElementById("btn-preview-tet");
+
+  function isTetUnlocked() {
+    return previewUnlocked || Date.now() >= TET_TARGET;
+  }
+
+  function updateTreeLockLabel() {
+    if (Date.now() >= TET_TARGET) {
+      treeLockStatus.textContent = "Đã mở khóa Giao thừa • Bấm từng thẻ để đọc";
+      btnPreviewTet.hidden = true;
+    } else if (previewUnlocked) {
+      treeLockStatus.textContent = "Đang xem thử chế độ Giao thừa • Bấm thẻ để mở";
+    } else {
+      const rem = Math.max(0, TET_TARGET - Date.now());
+      const days = Math.floor(rem / 86400000);
+      const hours = Math.floor((rem % 86400000) / 3600000);
+      treeLockStatus.textContent = `Đang khóa • Còn ${days} ngày ${hours} giờ mới mở`;
+    }
+  }
 
   function getWallItems() {
     try {
@@ -520,20 +538,53 @@
   }
 
   function renderWall() {
+    const unlocked = isTetUnlocked();
+    updateTreeLockLabel();
+
     const items = getWallItems().filter((item) => wallFilter === "all" || item.tag === wallFilter);
     wallList.innerHTML = "";
-    items.forEach((item) => {
+
+    items.forEach((item, idx) => {
       const li = document.createElement("li");
-      li.className = "wish-item";
+      li.className = `wish-item ornament ${unlocked ? "unlocked" : "locked"}`;
+      li.style.transform = `rotate(${((idx % 3) - 1) * 1.2}deg)`;
+
       const meta = document.createElement("div");
       meta.className = "wish-meta";
       meta.textContent = `${item.author} • ${item.tag}`;
+
       const p = document.createElement("p");
+      p.className = "wish-body-preview";
       p.textContent = item.text;
-      li.append(meta, p);
+
+      const badge = document.createElement("span");
+      badge.className = "wish-lock-badge";
+      badge.textContent = unlocked ? "🧧 Chạm để mở thiệp" : "🔒 Chờ Giao thừa để mở";
+
+      li.append(meta, p, badge);
+      li.addEventListener("click", () => {
+        if (!unlocked) {
+          openEnvelope(
+            "Chưa tới Giao thừa",
+            "Cành đào Đinh Mùi 2027",
+            `Lời chúc của ${item.author} đang được niêm phong. Đúng 00:00 Mùng 1 Tết (06/02/2027) sẽ mở — hoặc bấm "Xem thử Giao thừa" để test.`
+          );
+          return;
+        }
+        openEnvelope(item.tag, item.author, item.text);
+        spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.28, true);
+      });
+
       wallList.appendChild(li);
     });
   }
+
+  btnPreviewTet.addEventListener("click", () => {
+    previewUnlocked = !previewUnlocked;
+    btnPreviewTet.setAttribute("aria-pressed", String(previewUnlocked));
+    btnPreviewTet.textContent = previewUnlocked ? "🔓 Xem thử Giao thừa: BẬT" : "🔓 Xem thử Giao thừa: TẮT";
+    renderWall();
+  });
 
   wallForm.addEventListener("submit", (e) => {
     e.preventDefault();
