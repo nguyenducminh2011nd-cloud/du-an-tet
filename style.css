@@ -348,6 +348,16 @@ body {
   gap: 12px;
 }
 
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffe8a3;
+}
+
 .wish-form input,
 .wish-form textarea {
   width: 100%;
