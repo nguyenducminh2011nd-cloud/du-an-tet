@@ -135,16 +135,24 @@
         </div>
       </section>
 
-      <!-- Bảng lời chúc treo lên cây -->
+      <!-- Cành đào treo lời chúc chờ mở Giao thừa -->
       <section class="card wall-card" aria-labelledby="wall-title">
         <div class="card-head">
-          <h2 id="wall-title">🎋 Bảng Lời Chúc Treo Cây</h2>
-          <div class="filter-group" id="wall-filters">
-            <button type="button" class="chip active" data-filter="all">Tất cả</button>
-            <button type="button" class="chip" data-filter="Gia đình">Gia đình</button>
-            <button type="button" class="chip" data-filter="Thầy cô">Thầy cô</button>
-            <button type="button" class="chip" data-filter="Bạn bè">Bạn bè</button>
-            <button type="button" class="chip" data-filter="Học tập &amp; Code">Học tập &amp; Code</button>
+          <div>
+            <h2 id="wall-title">🌸 Cành Đào Treo Lời Chúc</h2>
+            <span id="tree-lock-status" class="muted-note">Đang khóa • Mở lúc 00:00 Mùng 1 Tết</span>
+          </div>
+          <div class="controls">
+            <button id="btn-preview-tet" type="button" class="btn btn-sm" aria-pressed="false">
+              🔓 Xem thử Giao thừa: TẮT
+            </button>
+            <div class="filter-group" id="wall-filters">
+              <button type="button" class="chip active" data-filter="all">Tất cả</button>
+              <button type="button" class="chip" data-filter="Gia đình">Gia đình</button>
+              <button type="button" class="chip" data-filter="Thầy cô">Thầy cô</button>
+              <button type="button" class="chip" data-filter="Bạn bè">Bạn bè</button>
+              <button type="button" class="chip" data-filter="Học tập &amp; Code">Học tập &amp; Code</button>
+            </div>
           </div>
         </div>
 
@@ -156,16 +164,29 @@
             <option value="Thầy cô">Thầy cô</option>
             <option value="Học tập &amp; Code">Học tập &amp; Code</option>
           </select>
-          <input id="wall-text" type="text" maxlength="110" placeholder="Ghi 1 lời chúc treo lên cây..." required />
-          <button type="submit" class="btn btn-primary">Ghim</button>
+          <input id="wall-text" type="text" maxlength="110" placeholder="Ghi 1 lời chúc treo lên cành đào..." required />
+          <button type="submit" class="btn btn-primary">Treo lên cành</button>
         </form>
 
-        <ul id="wall-list" class="wall-list"></ul>
+        <div class="peach-tree-stage">
+          <svg class="peach-branch-svg" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,135 Q260,92 520,76 T1000,32" fill="none" stroke="#6d3529" stroke-width="12" stroke-linecap="round" />
+            <path d="M240,104 Q310,56 385,42" fill="none" stroke="#6d3529" stroke-width="6" stroke-linecap="round" />
+            <path d="M640,68 Q720,105 790,118" fill="none" stroke="#6d3529" stroke-width="6" stroke-linecap="round" />
+            <g fill="#ff9eb5">
+              <circle cx="160" cy="112" r="8" /><circle cx="174" cy="105" r="6" />
+              <circle cx="385" cy="42" r="9" /><circle cx="400" cy="48" r="7" />
+              <circle cx="560" cy="72" r="8" /><circle cx="790" cy="118" r="8" />
+              <circle cx="910" cy="42" r="9" />
+            </g>
+          </svg>
+          <ul id="wall-list" class="wall-list hanging-list"></ul>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- Modal mở bao lì xì khi vào từ link thiệp -->
+  <!-- Modal mở bao lì xì khi vào từ link thiệp hoặc mở thẻ trên cành đào -->
   <div id="envelope-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="env-to">
     <div class="modal-backdrop" id="env-close-bg"></div>
     <div class="envelope-card">
@@ -181,7 +202,6 @@
     </div>
   </div>
 
-  <!-- Melodía Tết nhẹ bằng Web Audio (không cần file mp3) -->
   <script src="script.js" defer></script>
 </body>
 </html>
