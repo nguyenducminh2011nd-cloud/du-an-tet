@@ -3,205 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tết Đinh Mùi 2027 • Đếm Ngược &amp; Sân Chơi Đầu Năm</title>
+  <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
 
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="badge-dot" aria-hidden="true"></span>
-        <span>TẾT ĐINH MÙI 2027</span>
-        <span id="combo-pill" class="combo-pill" hidden>COMBO KIM HOA</span>
-      </div>
-      <nav class="controls" aria-label="Điều khiển hiệu ứng">
-        <button id="btn-burst" type="button" class="btn btn-primary">✦ Bắn pháo</button>
-        <button id="btn-fx" type="button" class="btn" aria-pressed="true">✧ Hiệu ứng: BẬT</button>
-        <button id="btn-sfx" type="button" class="btn" aria-pressed="true">♪ Tiếng pháo: BẬT</button>
-        <button id="btn-music" type="button" class="btn" aria-pressed="false">♫ Nhạc Tết: TẮT</button>
-      </nav>
-    </header>
-
-    <main class="main-grid">
-      <!-- Đếm ngược -->
-      <section class="card countdown-card" aria-labelledby="cd-title">
-        <p class="eyebrow" id="cd-eyebrow">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
-        <h1 id="cd-title">Đếm Ngược Tới Giao Thừa</h1>
-
-        <div class="countdown-grid" id="countdown-grid">
-          <div class="time-box"><strong id="cd-days">00</strong><span>NGÀY</span></div>
-          <div class="time-box"><strong id="cd-hours">00</strong><span>GIỜ</span></div>
-          <div class="time-box"><strong id="cd-mins">00</strong><span>PHÚT</span></div>
-          <div class="time-box"><strong id="cd-secs">00</strong><span>GIÂY</span></div>
-        </div>
-
-        <p class="subline" id="cd-message">
-          Chúc năm mới 2027 rực rỡ, vạn sự hanh thông, khởi đầu thuận lợi!
-        </p>
-        <p class="hint">Mẹo: Chạm/click vào khoảng trống để bắn pháo hoa đúng tọa độ; bấm liên tục để bật Combo.</p>
-      </section>
-
-      <!-- Góc Xuân & Lời Chúc -->
-      <section class="card spring-card" aria-labelledby="spring-title">
-        <div class="card-head">
-          <h2 id="spring-title">✿ Góc Xuân &amp; Lời Chúc Đầu Năm</h2>
-          <div class="pager">
-            <button id="wish-prev" type="button" class="btn btn-sm">◀ Trước</button>
-            <button id="wish-next" type="button" class="btn btn-sm">Sau ▶</button>
-          </div>
-        </div>
-        <div class="spring-body">
-          <div class="spring-art" aria-hidden="true">
-            <svg viewBox="0 0 360 220" class="lantern-svg">
-              <defs>
-                <radialGradient id="glow" cx="50%" cy="45%" r="60%">
-                  <stop offset="0%" stop-color="#ff9d42" stop-opacity="0.45" />
-                  <stop offset="100%" stop-color="#220807" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <rect width="360" height="220" fill="url(#glow)" />
-              <line x1="88" y1="0" x2="88" y2="54" stroke="#f3c677" stroke-width="2" />
-              <rect x="74" y="52" width="28" height="8" rx="3" fill="#d99b38" />
-              <ellipse cx="88" cy="96" rx="34" ry="38" fill="#c92a2a" stroke="#f7d070" stroke-width="2" />
-              <rect x="76" y="132" width="24" height="7" rx="2" fill="#d99b38" />
-              <line x1="88" y1="139" x2="88" y2="174" stroke="#f7d070" stroke-width="2" />
-
-              <line x1="276" y1="0" x2="276" y2="70" stroke="#f3c677" stroke-width="2" />
-              <rect x="264" y="68" width="24" height="7" rx="3" fill="#d99b38" />
-              <ellipse cx="276" cy="106" rx="28" ry="32" fill="#b51f1f" stroke="#f7d070" stroke-width="2" />
-              <line x1="276" y1="138" x2="276" y2="166" stroke="#f7d070" stroke-width="2" />
-
-              <g fill="#ff9eb5">
-                <circle cx="155" cy="158" r="7" /><circle cx="166" cy="152" r="6" /><circle cx="162" cy="166" r="6" />
-                <circle cx="204" cy="138" r="7" /><circle cx="215" cy="145" r="6" /><circle cx="208" cy="154" r="6" />
-                <circle cx="242" cy="176" r="6" /><circle cx="252" cy="170" r="5" />
-              </g>
-            </svg>
-          </div>
-          <div class="spring-quote">
-            <span id="wish-tag" class="tag">ĐÊM GIAO THỪA</span>
-            <h3 id="wish-title">Pháo Hoa Rực Rỡ Chào 2027</h3>
-            <p id="wish-text" class="clamp-3"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tạo thiệp lì xì qua link -->
-      <section class="card" aria-labelledby="card-maker-title">
-        <div class="card-head">
-          <h2 id="card-maker-title">✉ Gửi Thiệp Lì Xì Qua Link</h2>
-          <span class="muted-note">Không cần backend</span>
-        </div>
-        <form id="card-form" class="stack-form">
-          <div class="row-2">
-            <label>
-              <span>Người nhận</span>
-              <input id="card-to" type="text" maxlength="32" placeholder="VD: Lan / Cả lớp 10A9" required />
-            </label>
-            <label>
-              <span>Người gửi</span>
-              <input id="card-from" type="text" maxlength="32" placeholder="VD: Minh" />
-            </label>
-          </div>
-          <label>
-            <span>Lời chúc</span>
-            <textarea id="card-msg" rows="2" maxlength="140" placeholder="Chúc năm mới bứt phá, điểm cao, vạn sự như ý!"></textarea>
-          </label>
-          <div class="actions-row">
-            <button type="submit" class="btn btn-primary">Tạo &amp; Copy Link Thiệp</button>
-            <button type="button" id="card-preview-btn" class="btn">Xem thử bao lì xì</button>
-          </div>
-          <p id="card-status" class="status-text" role="status"></p>
-        </form>
-      </section>
-
-      <!-- Hái lộc đầu năm -->
-      <section class="card" aria-labelledby="fortune-title">
-        <div class="card-head">
-          <h2 id="fortune-title">🧧 Hái Lộc Đầu Năm</h2>
-          <span id="fortune-date" class="muted-note">1 quẻ / ngày</span>
-        </div>
-        <div id="fortune-box" class="fortune-box">
-          <p class="fortune-level" id="fortune-level">CHƯA HÁI LỘC HÔM NAY</p>
-          <h3 id="fortune-heading">Bấm để mở quẻ Đinh Mùi 2027</h3>
-          <p id="fortune-desc" class="subline">Mỗi quẻ đi kèm 1 thử thách nhỏ đầu năm để lưu story.</p>
-          <p id="fortune-quest" class="quest-line" hidden></p>
-        </div>
-        <div class="actions-row">
-          <button id="btn-draw-fortune" type="button" class="btn btn-primary">Hái lộc ngay</button>
-          <button id="btn-save-fortune" type="button" class="btn" disabled>Lưu ảnh quẻ (.PNG)</button>
-        </div>
-      </section>
-
-      <!-- Cành đào treo lời chúc chờ mở Giao thừa -->
-      <section class="card wall-card" aria-labelledby="wall-title">
-        <div class="card-head">
-          <div>
-            <h2 id="wall-title">🌸 Cành Đào Treo Lời Chúc</h2>
-            <span id="tree-lock-status" class="muted-note">Đang khóa • Mở lúc 00:00 Mùng 1 Tết</span>
-          </div>
-          <div class="controls">
-            <button id="btn-preview-tet" type="button" class="btn btn-sm" aria-pressed="false">
-              🔓 Xem thử Giao thừa: TẮT
-            </button>
-            <div class="filter-group" id="wall-filters">
-              <button type="button" class="chip active" data-filter="all">Tất cả</button>
-              <button type="button" class="chip" data-filter="Gia đình">Gia đình</button>
-              <button type="button" class="chip" data-filter="Thầy cô">Thầy cô</button>
-              <button type="button" class="chip" data-filter="Bạn bè">Bạn bè</button>
-              <button type="button" class="chip" data-filter="Học tập &amp; Code">Học tập &amp; Code</button>
-            </div>
-          </div>
-        </div>
-
-        <form id="wall-form" class="wall-form">
-          <input id="wall-author" type="text" maxlength="24" placeholder="Tên bạn" required />
-          <select id="wall-tag" aria-label="Nhóm lời chúc">
-            <option value="Bạn bè">Bạn bè</option>
-            <option value="Gia đình">Gia đình</option>
-            <option value="Thầy cô">Thầy cô</option>
-            <option value="Học tập &amp; Code">Học tập &amp; Code</option>
-          </select>
-          <input id="wall-text" type="text" maxlength="110" placeholder="Ghi 1 lời chúc treo lên cành đào..." required />
-          <button type="submit" class="btn btn-primary">Treo lên cành</button>
-        </form>
-
-        <div class="peach-tree-stage">
-          <svg class="peach-branch-svg" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,135 Q260,92 520,76 T1000,32" fill="none" stroke="#6d3529" stroke-width="12" stroke-linecap="round" />
-            <path d="M240,104 Q310,56 385,42" fill="none" stroke="#6d3529" stroke-width="6" stroke-linecap="round" />
-            <path d="M640,68 Q720,105 790,118" fill="none" stroke="#6d3529" stroke-width="6" stroke-linecap="round" />
-            <g fill="#ff9eb5">
-              <circle cx="160" cy="112" r="8" /><circle cx="174" cy="105" r="6" />
-              <circle cx="385" cy="42" r="9" /><circle cx="400" cy="48" r="7" />
-              <circle cx="560" cy="72" r="8" /><circle cx="790" cy="118" r="8" />
-              <circle cx="910" cy="42" r="9" />
-            </g>
-          </svg>
-          <ul id="wall-list" class="wall-list hanging-list"></ul>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Modal mở bao lì xì khi vào từ link thiệp hoặc mở thẻ trên cành đào -->
-  <div id="envelope-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="env-to">
-    <div class="modal-backdrop" id="env-close-bg"></div>
-    <div class="envelope-card">
-      <button id="env-close" type="button" class="icon-close" aria-label="Đóng thiệp">✕</button>
-      <p class="eyebrow">THƯ MỪNG XUÂN ĐINH MÙI 2027</p>
-      <h2 id="env-to">Gửi bạn</h2>
-      <p id="env-msg" class="env-msg"></p>
-      <p id="env-from" class="env-from"></p>
-      <div class="actions-row center">
-        <button id="env-celebrate" type="button" class="btn btn-primary">✦ Bắn pháo mừng thiệp</button>
-        <button id="env-make-mine" type="button" class="btn">Tạo thiệp của riêng bạn</button>
-      </div>
+  <header class="top-bar">
+    <div class="brand">🌸 TẾT ĐINH MÙI 2027</div>
+    <div class="controls">
+      <button id="togglePreviewUnlock" class="glass-btn" type="button">🔓 Xem thử mở khóa</button>
+      <button id="toggleFireworks" class="glass-btn" type="button">🎆 Hiệu ứng: BẬT</button>
+      <button id="toggleMusic" class="glass-btn" type="button">🎵 Nhạc Tết: TẮT</button>
     </div>
-  </div>
+  </header>
 
-  <script src="script.js" defer></script>
-</body>
-</html>
+  <main class="container">
+    <section class="glass-card countdown-section">
+      <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
+      <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
+
+      <div class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>Ngày</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Giờ</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Phút</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Giây</small></div>
+      </div>
+
+      <p id="tetStatus" class="status-text">Gửi lời chúc lên cây hoa đào — đúng Giao thừa toàn bộ hoa sẽ đồng loạt mở khóa!</p>
+    </section>
+
+    <section class="glass-card tree-section">
+      <div class="tree-header">
+        <div>
+          <h2>🌸 Cây Hoa Đào Lời Chúc</h2>
+          <p class="desc">Đang có <strong id="wishCount">0</strong> bông hoa lời chúc trên cây. Bấm vào từng bông hoa để xem!</p>
+        </div>
+        <button id="openWriteBtn" class="primary-btn" type="button">✍️ Gửi lời chúc lên cây</button>
+      </div>
+
+      <div class="tree-stage" id="treeStage">
+        <svg class="tree-svg" viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="trunkGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b1d14" />
+              <stop offset="50%" stop-color="#663625" />
+              <stop offset="100%" stop-color="#4a2619" />
+            </linearGradient>
+            <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c92a2a" />
+              <stop offset="55%" stop-color="#8b1419" />
+              <stop offset="100%" stop-color="#52080c" />
+            </linearGradient>
+            <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d49b27" />
+              <stop offset="50%" stop-color="#ffe699" />
+              <stop offset="100%" stop-color="#b87d14" />
+            </linearGradient>
+            <radialGradient id="stageGlow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#ff9ebb" stop-opacity="0.16" />
+              <stop offset="60%" stop-color="#7a0e18" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#1a0407" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="580" fill="url(#stageGlow)" />
+
+          <!-- Đế kê chậu -->
+          <ellipse cx="500" cy="552" rx="175" ry="18" fill="rgba(0,0,0,0.45)" />
+          <rect x="372" y="530" width="256" height="16" rx="6" fill="#3a1214" stroke="url(#goldRim)" stroke-width="1.5" />
+
+          <!-- Đất chậu -->
+          <ellipse cx="500" cy="462" rx="116" ry="18" fill="#2d1710" />
+
+          <!-- Rễ nổi bám đất -->
+          <path d="M 465 456 Q 430 464, 405 468 M 488 458 Q 470 470, 448 470 M 516 458 Q 542 471, 575 469 M 538 456 Q 572 463, 598 466"
+                stroke="#4a2519" stroke-width="9" stroke-linecap="round" fill="none" />
+
+          <!-- Thân chính & các cành phân tầng -->
+          <g stroke="url(#trunkGrad)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Thân chính uốn nghệ thuật -->
+            <path d="M 502 460 C 492 405, 526 365, 504 305 C 484 252, 515 215, 495 162" stroke-width="34" />
+            <!-- Nhánh trái trên -->
+            <path d="M 504 305 C 435 270, 355 218, 255 182" stroke-width="18" />
+            <path d="M 355 218 C 305 168, 265 135, 212 118" stroke-width="10" />
+            <path d="M 412 248 C 378 278, 332 292, 285 296" stroke-width="9" />
+            <!-- Nhánh trái dưới rủ nhẹ -->
+            <path d="M 498 355 C 415 348, 325 362, 232 392" stroke-width="14" />
+            <path d="M 335 360 C 292 394, 260 416, 224 426" stroke-width="7" />
+            <!-- Nhánh phải trên -->
+            <path d="M 508 278 C 585 232, 665 186, 765 156" stroke-width="18" />
+            <path d="M 655 190 C 705 134, 745 104, 804 94" stroke-width="10" />
+            <path d="M 588 232 C 628 264, 676 276, 735 278" stroke-width="9" />
+            <!-- Nhánh phải dưới rủ nhẹ -->
+            <path d="M 510 348 C 598 344, 692 358, 784 388" stroke-width="14" />
+            <path d="M 684 358 C 726 392, 756 414, 792 424" stroke-width="7" />
+            <!-- Ngọn -->
+            <path d="M 495 162 C 488 118, 502 86, 520 62" stroke-width="11" />
+            <path d="M 498 148 C 460 116, 434 102, 402 96" stroke-width="8" />
+          </g>
+
+          <!-- Chậu gốm Tết -->
+          <path d="M 374 462 L 626 462 L 602 532 L 398 532 Z" fill="url(#potGrad)" stroke="url(#goldRim)" stroke-width="3" />
+          <rect x="364" y="454" width="272" height="16" rx="6" fill="url(#potGrad)" stroke="url(#goldRim)" stroke-width="2.5" />
+          <circle cx="500" cy="497" r="20" fill="none" stroke="url(#goldRim)" stroke-width="2.5" />
+          <text x="500" y="503" text-anchor="middle" fill="#ffe699" font-size="16" font-weight="800">福</text>
+
+          <!-- Cụm hoa nền & hoa lời chúc sẽ được JS bơm vào đây -->
+          <g id="ambientBlossoms"></g>
+          <g id="wishBlossoms"></g>
