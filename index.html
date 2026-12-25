@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -136,9 +136,18 @@
       <h3>Gửi lời chúc</h3>
 
       <form id="wishForm" class="wish-form">
-        <input type="text" id="authorInput" maxlength="30" aria-label="Người gửi" required />
-        <input type="text" id="recipientInput" maxlength="30" aria-label="Người nhận" />
-        <textarea id="messageInput" rows="4" maxlength="260" aria-label="Lời chúc" required></textarea>
+        <label class="field-label">
+          <span>Người gửi</span>
+          <input type="text" id="authorInput" maxlength="30" required />
+        </label>
+        <label class="field-label">
+          <span>Người nhận</span>
+          <input type="text" id="recipientInput" maxlength="30" />
+        </label>
+        <label class="field-label">
+          <span>Lời chúc</span>
+          <textarea id="messageInput" rows="4" maxlength="260" required></textarea>
+        </label>
         <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
       </form>
     </div>
@@ -158,6 +167,6 @@
     <source src="https://cdn.pixabay.com/download/audio/2023/01/05/audio_4625115355.mp3" type="audio/mpeg" />
   </audio>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
