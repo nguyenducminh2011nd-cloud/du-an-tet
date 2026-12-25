@@ -114,3 +114,51 @@
           <!-- Cụm hoa nền & hoa lời chúc sẽ được JS bơm vào đây -->
           <g id="ambientBlossoms"></g>
           <g id="wishBlossoms"></g>
+        </svg>
+
+        <div id="treeHoverTip" class="tree-tip hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="writeModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <button id="closeWriteModal" class="close-btn" type="button">&times;</button>
+      <div class="badge">TREO LỜI CHÚC LÊN CÂY ĐÀO</div>
+      <h3>Gửi Lời Chúc Tết 2027</h3>
+
+      <form id="wishForm" class="wish-form">
+        <label>Tên của bạn (người gửi)
+          <input type="text" id="authorInput" placeholder="Nhập tên của bạn..." maxlength="30" required />
+        </label>
+
+        <label>Gửi tới ai?
+          <input type="text" id="recipientInput" placeholder="VD: Mọi người, Lớp 10A9..." maxlength="30" />
+        </label>
+
+        <label>Lời chúc đầu năm (sẽ giữ kín tới Giao thừa)
+          <textarea id="messageInput" rows="4" placeholder="Viết lời chúc của bạn..." maxlength="260" required></textarea>
+        </label>
+
+        <button id="submitWishBtn" class="primary-btn full-btn" type="submit">🌸 Nở hoa &amp; treo lời chúc</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="readModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <button id="closeReadModal" class="close-btn" type="button">&times;</button>
+      <div id="readBadge" class="badge">LỜI CHÚC TẾT 2027</div>
+      <h3 id="readTitle">Từ ... gửi ...</h3>
+      <p id="readBody" class="fortune-text"></p>
+      <p id="readMeta" class="meta-text"></p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/01/05/audio_4625115355.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
