@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -20,7 +20,7 @@
   </header>
 
   <main class="container">
-    <section class="glass-card countdown-section">
+    <section class="glass-card liquid-glass countdown-section">
       <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
       <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
 
@@ -34,7 +34,7 @@
       <p id="tetStatus" class="status-text">Gửi lời chúc lên cây đào — đúng Giao thừa toàn bộ hoa sẽ tự mở khóa!</p>
     </section>
 
-    <section class="glass-card tree-section">
+    <section class="glass-card liquid-glass tree-section">
       <div class="tree-header">
         <div>
           <h2>🌸 Cây Hoa Đào Lời Chúc</h2>
@@ -89,29 +89,26 @@
           <!-- Đất chậu -->
           <ellipse cx="500" cy="476" rx="118" ry="17" fill="#29140e" />
 
-          <!-- Thân & cành đào uốn lượn nghệ thuật -->
+          <!-- Thân & cành đào -->
           <g id="branchesLayer" fill="none" stroke="url(#barkGrad)" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Rễ -->
             <path d="M 462 472 Q 418 482, 386 484" stroke-width="11" />
             <path d="M 490 475 Q 465 486, 438 486" stroke-width="8" />
             <path d="M 518 475 Q 552 487, 588 485" stroke-width="9" />
             <path d="M 542 472 Q 584 481, 616 483" stroke-width="10" />
 
-            <!-- Thân chính -->
             <path d="M 502 474 C 482 418, 535 375, 496 312 C 464 260, 520 208, 492 146" stroke-width="34" />
-            <!-- Cành trái vươn + rủ -->
             <path d="M 496 312 C 415 278, 338 228, 232 204" stroke-width="18" />
             <path d="M 358 242 C 304 196, 256 156, 198 134" stroke-width="10" />
             <path d="M 424 278 C 368 308, 306 316, 242 308" stroke-width="9" />
             <path d="M 498 370 C 405 362, 312 384, 214 428" stroke-width="14" />
             <path d="M 326 382 C 282 422, 248 446, 206 456" stroke-width="7" />
-            <!-- Cành phải vươn + rủ -->
+
             <path d="M 500 288 C 588 244, 676 196, 778 178" stroke-width="18" />
             <path d="M 664 214 C 718 158, 764 124, 824 114" stroke-width="10" />
             <path d="M 582 252 C 638 286, 696 298, 760 296" stroke-width="9" />
             <path d="M 512 365 C 606 358, 702 378, 796 420" stroke-width="14" />
             <path d="M 690 378 C 734 418, 768 442, 808 452" stroke-width="7" />
-            <!-- Ngọn -->
+
             <path d="M 492 146 C 482 104, 502 74, 526 54" stroke-width="11" />
             <path d="M 496 136 C 454 106, 424 94, 386 92" stroke-width="8" />
             <path d="M 504 148 C 546 118, 578 106, 616 104" stroke-width="8" />
@@ -123,10 +120,8 @@
           <circle cx="500" cy="512" r="21" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" />
           <text x="500" y="518" text-anchor="middle" fill="#ffe8a3" font-size="16" font-weight="800">春</text>
 
-          <!-- Lớp hoa nền & lá/nụ -->
           <g id="foliageLayer"></g>
           <g id="ambientBlossoms"></g>
-          <!-- Lớp hoa lời chúc tương tác -->
           <g id="wishBlossoms"></g>
         </svg>
 
@@ -136,31 +131,24 @@
   </main>
 
   <div id="writeModal" class="modal hidden">
-    <div class="modal-content glass-card">
+    <div class="modal-content liquid-glass">
       <button id="closeWriteModal" class="close-btn" type="button">&times;</button>
-      <div class="badge">TREO LỜI CHÚC LÊN CÂY ĐÀO</div>
-      <h3>Gửi Lời Chúc Tết 2027</h3>
+      <h3>Gửi lời chúc</h3>
 
       <form id="wishForm" class="wish-form">
-        <label>Tên của bạn (người gửi)
-          <input type="text" id="authorInput" placeholder="Nhập tên của bạn..." maxlength="30" required />
-        </label>
-        <label>Gửi tới ai?
-          <input type="text" id="recipientInput" placeholder="VD: Mọi người, Lớp 10A9..." maxlength="30" />
-        </label>
-        <label>Lời chúc đầu năm (giữ kín tới Giao thừa)
-          <textarea id="messageInput" rows="4" placeholder="Viết lời chúc của bạn..." maxlength="260" required></textarea>
-        </label>
-        <button id="submitWishBtn" class="primary-btn full-btn" type="submit">🌸 Nở hoa &amp; treo lời chúc</button>
+        <input type="text" id="authorInput" maxlength="30" aria-label="Người gửi" required />
+        <input type="text" id="recipientInput" maxlength="30" aria-label="Người nhận" />
+        <textarea id="messageInput" rows="4" maxlength="260" aria-label="Lời chúc" required></textarea>
+        <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
       </form>
     </div>
   </div>
 
   <div id="readModal" class="modal hidden">
-    <div class="modal-content glass-card">
+    <div class="modal-content liquid-glass">
       <button id="closeReadModal" class="close-btn" type="button">&times;</button>
-      <div id="readBadge" class="badge">LỜI CHÚC TẾT 2027</div>
-      <h3 id="readTitle">Từ ... gửi ...</h3>
+      <div id="readBadge" class="badge">TẾT 2027</div>
+      <h3 id="readTitle"></h3>
       <p id="readBody" class="fortune-text"></p>
       <p id="readMeta" class="meta-text"></p>
     </div>
@@ -170,6 +158,6 @@
     <source src="https://cdn.pixabay.com/download/audio/2023/01/05/audio_4625115355.mp3" type="audio/mpeg" />
   </audio>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
