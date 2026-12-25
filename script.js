@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let allWishes = [];
   let isSubmitting = false;
 
-  // Các cụm hoa trang trí dày hơn dọc theo tán đào
   const CANOPY_CLUSTERS = [
     [526, 54], [492, 92], [386, 92], [616, 104], [198, 134], [824, 114],
     [232, 204], [778, 178], [242, 308], [760, 296], [214, 428], [796, 420],
@@ -16,7 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     [445, 198], [552, 194], [326, 382], [690, 378], [472, 295], [538, 305]
   ];
 
-  // Vị trí treo thẻ lời chúc (cân đối 2 bên tán cây)
   const WISH_SPOTS = [
     [526, 68], [392, 104], [610, 116], [214, 148], [808, 130],
     [264, 212], [750, 192], [282, 312], [728, 302], [238, 422],
@@ -30,16 +28,55 @@ document.addEventListener("DOMContentLoaded", () => {
     return el;
   }
 
-  function drawPeachFlower(parent, cx, cy, scale = 1, fill = "#ff8fa3", stroke = "#c93b5b") {
+  function drawPeachFlower(parent, cx, cy, scale = 1, variant = 0) {
+    const palettes = [
+      { outer: "#ff758f", inner: "#ffe5ec", edge: "#b5284c", stamen: "#ffd166" },
+      { outer: "#ff8fa3", inner: "#fff0f3", edge: "#c93b5b", stamen: "#ffbe0b" },
+      { outer: "#ffb3c6", inner: "#ffffff", edge: "#d64568", stamen: "#ffd166" }
+    ];
+    const pal = palettes[variant % palettes.length];
     const g = createSvgEl("g", { transform: `translate(${cx},${cy}) scale(${scale})` });
+
+    g.appendChild(createSvgEl("circle", { cx: 0, cy: 2, r: 6.5, fill: "#386641", opacity: "0.75" }));
+
     for (let i = 0; i < 5; i++) {
-      g.appendChild(createSvgEl("ellipse", {
-        cx: 0, cy: -8.5, rx: 5.8, ry: 9.2,
-        fill, stroke, "stroke-width": "0.9",
-        transform: `rotate(${i * 72})`
+      const petal = createSvgEl("g", { transform: `rotate(${i * 72})` });
+      petal.appendChild(createSvgEl("path", {
+        d: "M 0 0 C -9 -6, -10 -18, 0 -22 C 10 -18, 9 -6, 0 0 Z",
+        fill: pal.outer, stroke: pal.edge, "stroke-width": "0.9"
+      }));
+      petal.appendChild(createSvgEl("path", {
+        d: "M 0 -2 C -4 -7, -4 -14, 0 -17 C 4 -14, 4 -7, 0 -2 Z",
+        fill: pal.inner, opacity: "0.65"
+      }));
+      g.appendChild(petal);
+    }
+
+    for (let j = 0; j < 8; j++) {
+      const ang = (j * Math.PI * 2) / 8;
+      g.appendChild(createSvgEl("line", {
+        x1: 0, y1: 0, x2: Math.cos(ang) * 6.5, y2: Math.sin(ang) * 6.5,
+        stroke: pal.stamen, "stroke-width": "1.1", "stroke-linecap": "round"
+      }));
+      g.appendChild(createSvgEl("circle", {
+        cx: Math.cos(ang) * 6.8, cy: Math.sin(ang) * 6.8,
+        r: 1.2, fill: "#fff3b0"
       }));
     }
-    g.appendChild(createSvgEl("circle", { cx: 0, cy: 0, r: 3.1, fill: "#ffd166" }));
+    g.appendChild(createSvgEl("circle", { cx: 0, cy: 0, r: 2.6, fill: "#e09f3e" }));
+    parent.appendChild(g);
+  }
+
+  function drawBud(parent, cx, cy, angle = 0, scale = 1) {
+    const g = createSvgEl("g", { transform: `translate(${cx},${cy}) rotate(${angle}) scale(${scale})` });
+    g.appendChild(createSvgEl("path", {
+      d: "M 0 6 C -4 2, -4 -4, 0 -9 C 4 -4, 4 2, 0 6 Z",
+      fill: "#ff758f", stroke: "#a4133c", "stroke-width": "0.8"
+    }));
+    g.appendChild(createSvgEl("path", {
+      d: "M -3.5 5 Q 0 1 3.5 5 L 2.5 8 L -2.5 8 Z",
+      fill: "#52b788"
+    }));
     parent.appendChild(g);
   }
 
@@ -51,19 +88,21 @@ document.addEventListener("DOMContentLoaded", () => {
     ambient.innerHTML = "";
 
     CANOPY_CLUSTERS.forEach(([x, y], idx) => {
-      // Lá non + nụ đào quanh cụm
       for (let k = -1; k <= 1; k++) {
-        foliage.appendChild(createSvgEl("ellipse", {
-          cx: x + k * 14, cy: y + (idx % 2 === 0 ? -10 : 10),
-          rx: 7, ry: 3.4,
-          transform: `rotate(${k * 28} ${x + k * 14} ${y + (idx % 2 === 0 ? -10 : 10)})`,
-          fill: "#52b788", opacity: "0.85"
+        const lx = x + k * 16;
+        const ly = y + (idx % 2 === 0 ? -12 : 11);
+        foliage.appendChild(createSvgEl("path", {
+          d: `M ${lx - 9} ${ly} Q ${lx} ${ly - 5} ${lx + 9} ${ly} Q ${lx} ${ly + 5} ${lx - 9} ${ly} Z`,
+          fill: "#40916c", opacity: "0.82",
+          transform: `rotate(${k * 24} ${lx} ${ly})`
         }));
       }
-      // Cụm hoa đào 3 bông mỗi nhánh
-      drawPeachFlower(ambient, x, y, 0.92, idx % 3 === 0 ? "#ffb3c6" : "#ff758f", "#c93b5b");
-      drawPeachFlower(ambient, x - 18, y + 6, 0.68, "#ffc2d1", "#d64568");
-      drawPeachFlower(ambient, x + 19, y - 5, 0.65, "#ff8fa3", "#b83252");
+
+      drawPeachFlower(ambient, x, y, 0.86, idx);
+      drawPeachFlower(ambient, x - 20, y + 7, 0.62, idx + 1);
+      drawPeachFlower(ambient, x + 21, y - 5, 0.58, idx + 2);
+      drawBud(ambient, x + 10, y - 18, 22 + (idx % 3) * 15, 0.9);
+      if (idx % 2 === 0) drawBud(ambient, x - 26, y - 10, -35, 0.82);
     });
   }
   renderTreeDetails();
@@ -137,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const cy = spot[1] + ((ring * 19) % 27) - 13;
 
       const node = createSvgEl("g", { class: "wish-flower-node" });
-      drawPeachFlower(node, cx, cy, 1.38, "#ffe5ec", "#ffd166");
+      drawPeachFlower(node, cx, cy, 1.32, idx);
 
       node.appendChild(createSvgEl("line", {
         x1: cx, y1: cy + 8, x2: cx, y2: cy + 23,
@@ -156,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
       node.appendChild(txt);
 
       node.addEventListener("mouseenter", () => {
-        tipEl.textContent = `Từ ${wish.author} → ${wish.recipient || "Mọi người"} (${unlocked ? "Bấm để đọc" : "Khóa tới Giao thừa"})`;
+        tipEl.textContent = `${wish.author} → ${wish.recipient || "Mọi người"}`;
         tipEl.classList.remove("hidden");
       });
       node.addEventListener("mouseleave", () => tipEl.classList.add("hidden"));
@@ -168,9 +207,14 @@ document.addEventListener("DOMContentLoaded", () => {
   async function loadWishes() {
     try {
       allWishes = await fetchWishesApi();
+      if (tipEl) tipEl.classList.add("hidden");
       renderWishBlossoms();
     } catch (err) {
-      console.error(err);
+      console.error("Supabase wishes error:", err);
+      if (tipEl) {
+        tipEl.textContent = `Lỗi tải (${err?.message || "RLS/key"})`;
+        tipEl.classList.remove("hidden");
+      }
     }
   }
   loadWishes();
@@ -180,15 +224,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const readModal = document.getElementById("readModal");
   function openReadModal(wish) {
     const unlocked = isTetUnlocked();
-    document.getElementById("readTitle").textContent = `Từ ${wish.author} gửi ${wish.recipient || "Mọi người"}`;
+    document.getElementById("readTitle").textContent = `${wish.author} → ${wish.recipient || "Mọi người"}`;
     if (unlocked) {
-      document.getElementById("readBadge").textContent = "🌸 LỜI CHÚC ĐẦU NĂM 2027";
+      document.getElementById("readBadge").textContent = "🌸 2027";
       document.getElementById("readBody").textContent = wish.message;
       const dt = wish.created_at ? new Date(wish.created_at).toLocaleString("vi-VN") : "";
-      document.getElementById("readMeta").textContent = dt ? `Đã treo lúc: ${dt}` : "";
+      document.getElementById("readMeta").textContent = dt;
     } else {
-      document.getElementById("readBadge").textContent = "🔒 ĐANG NIÊM PHONG CHỜ GIAO THỪA";
-      document.getElementById("readBody").textContent = "Lời chúc đang giữ kín trên cây đào. Đúng 00:00 ngày 06/02/2027 sẽ tự mở khóa!";
+      document.getElementById("readBadge").textContent = "🔒 GIAO THỪA";
+      document.getElementById("readBody").textContent = "00:00 06/02/2027";
       document.getElementById("readMeta").textContent = "";
     }
     readModal.classList.remove("hidden");
@@ -213,7 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("submitWishBtn");
     isSubmitting = true;
     btn.disabled = true;
-    btn.textContent = "Đang treo lên cây...";
+    btn.textContent = "...";
 
     try {
       await insertWishApi({
@@ -227,12 +271,11 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadWishes();
       launchBurst(window.innerWidth / 2, window.innerHeight / 3);
     } catch (err) {
-      alert("Gửi chưa thành công, thử lại nhé!");
       console.error(err);
     } finally {
       isSubmitting = false;
       btn.disabled = false;
-      btn.textContent = "🌸 Nở hoa & treo lời chúc";
+      btn.textContent = "Treo lên cây";
     }
   });
 
