@@ -1,9 +1,9 @@
 :root {
-  --bg-dark: #160406;
+  --bg-dark: #140306;
   --gold: #ffd166;
-  --gold-bright: #ffe699;
-  --glass-bg: rgba(45, 8, 12, 0.72);
-  --glass-border: rgba(255, 209, 102, 0.28);
+  --gold-bright: #ffe8a3;
+  --glass-bg: rgba(45, 7, 12, 0.74);
+  --glass-border: rgba(255, 209, 102, 0.3);
   --text-light: #fff8eb;
 }
 
@@ -15,7 +15,7 @@
 }
 
 body {
-  background: radial-gradient(circle at top, #3b070c 0%, var(--bg-dark) 75%);
+  background: radial-gradient(circle at 50% 0%, #480810 0%, var(--bg-dark) 78%);
   color: var(--text-light);
   min-height: 100vh;
   overflow-x: hidden;
@@ -33,12 +33,12 @@ body {
 
 .top-bar {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  max-width: 1100px;
+  max-width: 1040px;
   margin: 0 auto;
   flex-wrap: wrap;
   gap: 10px;
@@ -46,7 +46,7 @@ body {
 
 .brand {
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   color: var(--gold);
   letter-spacing: 1px;
 }
@@ -58,7 +58,7 @@ body {
 }
 
 .glass-btn {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.1);
   border: 1px solid var(--glass-border);
   color: var(--text-light);
   padding: 8px 14px;
@@ -71,15 +71,15 @@ body {
 }
 
 .glass-btn:hover {
-  background: rgba(255, 209, 102, 0.22);
+  background: rgba(255, 209, 102, 0.24);
   border-color: var(--gold);
 }
 
 .container {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   max-width: 980px;
-  margin: 10px auto 50px;
+  margin: 8px auto 52px;
   padding: 0 16px;
   display: flex;
   flex-direction: column;
@@ -91,8 +91,8 @@ body {
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   padding: 26px 22px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
   text-align: center;
 }
 
@@ -159,7 +159,7 @@ body {
 
 .tree-header h2 {
   color: var(--gold);
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   margin-bottom: 4px;
 }
 
@@ -192,12 +192,12 @@ body {
 .tree-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1000 / 580;
-  min-height: 330px;
+  aspect-ratio: 1000 / 600;
+  min-height: 340px;
   border-radius: 20px;
   overflow: hidden;
-  border: 1.5px solid rgba(255, 209, 102, 0.35);
-  background: radial-gradient(circle at 50% 35%, rgba(255, 165, 190, 0.16), rgba(24, 3, 7, 0.92) 72%);
+  border: 1.5px solid rgba(255, 209, 102, 0.36);
+  background: radial-gradient(circle at 50% 32%, rgba(255, 172, 196, 0.16), rgba(20, 2, 6, 0.94) 74%);
 }
 
 .tree-svg {
@@ -208,13 +208,13 @@ body {
 
 .wish-flower-node {
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.22s ease;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .wish-flower-node:hover {
-  transform: scale(1.25);
+  transform: scale(1.22);
 }
 
 .tree-tip {
@@ -222,7 +222,7 @@ body {
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  background: rgba(25, 4, 7, 0.92);
+  background: rgba(24, 4, 8, 0.94);
   border: 1px solid var(--gold);
   color: var(--gold-bright);
   padding: 6px 14px;
@@ -240,7 +240,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  z-index: 50;
   padding: 16px;
 }
 
@@ -257,7 +257,7 @@ body {
 }
 
 @keyframes popIn {
-  from { transform: scale(0.9); opacity: 0; }
+  from { transform: scale(0.92); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
 
