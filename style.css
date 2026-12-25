@@ -237,3 +237,103 @@ body {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 16px;
+}
+
+.modal.hidden, .hidden {
+  display: none !important;
+}
+
+.modal-content {
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  background: #2b060a;
+  animation: popIn 0.22s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 209, 102, 0.18);
+  color: var(--gold);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-content h3 {
+  color: var(--gold-bright);
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.wish-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #f8e5c2;
+}
+
+.wish-form input, .wish-form textarea {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 0.92rem;
+  outline: none;
+  resize: vertical;
+}
+
+.wish-form input:focus, .wish-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.fortune-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #fff5e4;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.meta-text {
+  font-size: 0.8rem;
+  color: #e6ccb2;
+}
+
+@media (max-width: 560px) {
+  .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+  .tree-header { flex-direction: column; align-items: stretch; text-align: center; }
+  .tree-tip { font-size: 0.75rem; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
+}
