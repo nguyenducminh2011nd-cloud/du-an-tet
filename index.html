@@ -3,130 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tết Đinh Mùi 2027 - Đếm Ngược & Hái Lộc Đầu Năm</title>
+  <title>Tết Đinh Mùi 2027 • Đếm Ngược &amp; Sân Chơi Đầu Năm</title>
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <canvas id="fireworksCanvas"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
-  <header class="top-bar">
-    <div class="brand">🧧 TẾT ĐINH MÙI 2027</div>
-    <div class="controls">
-      <button id="burstNowBtn" class="glass-btn" type="button" title="Bắn pháo hoa ngay">✨ Bắn pháo</button>
-      <button id="toggleFireworks" class="glass-btn" type="button" title="Bật/Tắt hiệu ứng">🎆 Hiệu ứng: BẬT</button>
-      <button id="toggleMusic" class="glass-btn" type="button" title="Bật/Tắt nhạc Tết">🎵 Nhạc Tết: TẮT</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="glass-card countdown-section">
-      <p class="subtitle">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
-      <h1 class="main-title">Đếm Ngược Tới Giao Thừa</h1>
-
-      <div class="countdown-grid">
-        <div class="time-box">
-          <span id="days">00</span>
-          <small>Ngày</small>
-        </div>
-        <div class="time-box">
-          <span id="hours">00</span>
-          <small>Giờ</small>
-        </div>
-        <div class="time-box">
-          <span id="minutes">00</span>
-          <small>Phút</small>
-        </div>
-        <div class="time-box">
-          <span id="seconds">00</span>
-          <small>Giây</small>
-        </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>TẾT ĐINH MÙI 2027</span>
+        <span id="combo-pill" class="combo-pill" hidden>COMBO KIM HOA</span>
       </div>
+      <nav class="controls" aria-label="Điều khiển hiệu ứng">
+        <button id="btn-burst" type="button" class="btn btn-primary">✦ Bắn pháo</button>
+        <button id="btn-fx" type="button" class="btn" aria-pressed="true">✧ Hiệu ứng: BẬT</button>
+        <button id="btn-sfx" type="button" class="btn" aria-pressed="true">♪ Tiếng pháo: BẬT</button>
+        <button id="btn-music" type="button" class="btn" aria-pressed="false">♫ Nhạc Tết: TẮT</button>
+      </nav>
+    </header>
 
-      <p id="tetStatus" class="status-text">Chúc năm mới 2027 rực rỡ, vạn sự hanh thông, khởi đầu thuận lợi!</p>
-    </section>
+    <main class="main-grid">
+      <!-- Đếm ngược -->
+      <section class="card countdown-card" aria-labelledby="cd-title">
+        <p class="eyebrow" id="cd-eyebrow">CHÀO XUÂN ĐINH MÙI 2027 • MÙNG 1 TẾT (06/02/2027)</p>
+        <h1 id="cd-title">Đếm Ngược Tới Giao Thừa</h1>
 
-    <section class="glass-card showcase-section">
-      <div class="showcase-header">
-        <h2>🌸 Góc Xuân & Lời Chúc Đầu Năm</h2>
-        <div class="showcase-nav">
-          <button id="prevSlideBtn" class="glass-btn" type="button">◀ Trước</button>
-          <button id="nextSlideBtn" class="glass-btn" type="button">Sau ▶</button>
+        <div class="countdown-grid" id="countdown-grid">
+          <div class="time-box"><strong id="cd-days">00</strong><span>NGÀY</span></div>
+          <div class="time-box"><strong id="cd-hours">00</strong><span>GIỜ</span></div>
+          <div class="time-box"><strong id="cd-mins">00</strong><span>PHÚT</span></div>
+          <div class="time-box"><strong id="cd-secs">00</strong><span>GIÂY</span></div>
         </div>
-      </div>
 
-      <div class="showcase-grid">
-        <div class="art-frame">
-          <canvas id="tetSceneCanvas" width="520" height="300"></canvas>
-        </div>
+        <p class="subline" id="cd-message">
+          Chúc năm mới 2027 rực rỡ, vạn sự hanh thông, khởi đầu thuận lợi!
+        </p>
+        <p class="hint">Mẹo: Chạm/click vào khoảng trống để bắn pháo hoa đúng tọa độ; bấm liên tục để bật Combo.</p>
+      </section>
 
-        <div class="wish-box">
-          <div>
-            <span id="slideTag" class="wish-tag">XUÂN ĐINH MÙI 2027</span>
-            <h3 id="slideTitle">Sắc Đào Rực Rỡ</h3>
-            <p id="slideWish" class="slide-wish-text"></p>
+      <!-- Góc Xuân & Lời Chúc -->
+      <section class="card spring-card" aria-labelledby="spring-title">
+        <div class="card-head">
+          <h2 id="spring-title">✿ Góc Xuân &amp; Lời Chúc Đầu Năm</h2>
+          <div class="pager">
+            <button id="wish-prev" type="button" class="btn btn-sm">◀ Trước</button>
+            <button id="wish-next" type="button" class="btn btn-sm">Sau ▶</button>
           </div>
-          <div class="dots" id="slideDots"></div>
         </div>
-      </div>
-    </section>
+        <div class="spring-body">
+          <div class="spring-art" aria-hidden="true">
+            <svg viewBox="0 0 360 220" class="lantern-svg">
+              <defs>
+                <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#ff9d42" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#220807" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="360" height="220" fill="url(#glow)" />
+              <line x1="88" y1="0" x2="88" y2="54" stroke="#f3c677" stroke-width="2" />
+              <rect x="74" y="52" width="28" height="8" rx="3" fill="#d99b38" />
+              <ellipse cx="88" cy="96" rx="34" ry="38" fill="#c92a2a" stroke="#f7d070" stroke-width="2" />
+              <rect x="76" y="132" width="24" height="7" rx="2" fill="#d99b38" />
+              <line x1="88" y1="139" x2="88" y2="174" stroke="#f7d070" stroke-width="2" />
 
-    <section class="glass-card lixi-section">
-      <h2>🧧 Gieo Quẻ & Bốc Bao Lì Xì May Mắn</h2>
-      <p class="desc">Nhập tên của bạn rồi chọn 1 phong bao bên dưới để mở quẻ đầu năm 2027:</p>
+              <line x1="276" y1="0" x2="276" y2="70" stroke="#f3c677" stroke-width="2" />
+              <rect x="264" y="68" width="24" height="7" rx="3" fill="#d99b38" />
+              <ellipse cx="276" cy="106" rx="28" ry="32" fill="#b51f1f" stroke="#f7d070" stroke-width="2" />
+              <line x1="276" y1="138" x2="276" y2="166" stroke="#f7d070" stroke-width="2" />
 
-      <div class="input-group">
-        <input type="text" id="userNameInput" placeholder="Nhập tên của bạn..." maxlength="30" />
-      </div>
-
-      <div class="envelopes-grid" id="envelopesGrid">
-        <button class="envelope" type="button" data-index="0"><span>LỘC</span></button>
-        <button class="envelope" type="button" data-index="1"><span>PHÚC</span></button>
-        <button class="envelope" type="button" data-index="2"><span>TÀI</span></button>
-        <button class="envelope" type="button" data-index="3"><span>TRÍ</span></button>
-        <button class="envelope" type="button" data-index="4"><span>AN</span></button>
-        <button class="envelope" type="button" data-index="5"><span>ĐẠT</span></button>
-      </div>
-    </section>
-  </main>
-
-  <div id="resultModal" class="modal hidden">
-    <div class="modal-content glass-card">
-      <button id="closeModal" class="close-btn" type="button">&times;</button>
-      <div class="badge" id="modalBadge">QUẺ ĐẦU NĂM 2027</div>
-      <h3 id="modalGreeting">Chúc mừng năm mới!</h3>
-      <p id="modalFortune" class="fortune-text"></p>
-
-      <div class="lucky-box">
-        <span>Lộc may mắn ngẫu nhiên:</span>
-        <strong id="luckyAmount">5.000 VNĐ</strong>
-      </div>
-
-      <div class="qr-section">
-        <p id="qrLabel" class="qr-note">Chưa có mã QR nào được tải lên. Bấm nút bên dưới để đưa mã QR của bạn lên:</p>
-        <div id="qrPlaceholder" class="qr-placeholder">Chưa có QR</div>
-        <img id="vietQrImg" class="hidden" src="" alt="Mã QR Lì Xì" />
-
-        <div class="qr-upload-box">
-          <label for="customQrInput" class="upload-btn">📤 Tải QR của bạn lên</label>
-          <input type="file" id="customQrInput" accept="image/*" hidden />
-          <button id="removeQrBtn" class="mini-btn hidden" type="button">🗑 Gỡ QR</button>
+              <g fill="#ff9eb5">
+                <circle cx="155" cy="158" r="7" /><circle cx="166" cy="152" r="6" /><circle cx="162" cy="166" r="6" />
+                <circle cx="204" cy="138" r="7" /><circle cx="215" cy="145" r="6" /><circle cx="208" cy="154" r="6" />
+                <circle cx="242" cy="176" r="6" /><circle cx="252" cy="170" r="5" />
+              </g>
+            </svg>
+          </div>
+          <div class="spring-quote">
+            <span id="wish-tag" class="tag">ĐÊM GIAO THỪA</span>
+            <h3 id="wish-title">Pháo Hoa Rực Rỡ Chào 2027</h3>
+            <p id="wish-text" class="clamp-3"></p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="modal-actions">
-        <button id="downloadCardBtn" class="primary-btn" type="button">📸 Tải Thiệp Chúc Tết</button>
-        <button id="retryBtn" class="glass-btn" type="button">🔄 Bốc Lại</button>
+      <!-- Tạo thiệp lì xì qua link -->
+      <section class="card" aria-labelledby="card-maker-title">
+        <div class="card-head">
+          <h2 id="card-maker-title">✉ Gửi Thiệp Lì Xì Qua Link</h2>
+          <span class="muted-note">Không cần backend</span>
+        </div>
+        <form id="card-form" class="stack-form">
+          <div class="row-2">
+            <label>
+              <span>Người nhận</span>
+              <input id="card-to" type="text" maxlength="32" placeholder="VD: Lan / Cả lớp 10A9" required />
+            </label>
+            <label>
+              <span>Người gửi</span>
+              <input id="card-from" type="text" maxlength="32" placeholder="VD: Minh" />
+            </label>
+          </div>
+          <label>
+            <span>Lời chúc</span>
+            <textarea id="card-msg" rows="2" maxlength="140" placeholder="Chúc năm mới bứt phá, điểm cao, vạn sự như ý!"></textarea>
+          </label>
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary">Tạo &amp; Copy Link Thiệp</button>
+            <button type="button" id="card-preview-btn" class="btn">Xem thử bao lì xì</button>
+          </div>
+          <p id="card-status" class="status-text" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Hái lộc đầu năm -->
+      <section class="card" aria-labelledby="fortune-title">
+        <div class="card-head">
+          <h2 id="fortune-title">🧧 Hái Lộc Đầu Năm</h2>
+          <span id="fortune-date" class="muted-note">1 quẻ / ngày</span>
+        </div>
+        <div id="fortune-box" class="fortune-box">
+          <p class="fortune-level" id="fortune-level">CHƯA HÁI LỘC HÔM NAY</p>
+          <h3 id="fortune-heading">Bấm để mở quẻ Đinh Mùi 2027</h3>
+          <p id="fortune-desc" class="subline">Mỗi quẻ đi kèm 1 thử thách nhỏ đầu năm để lưu story.</p>
+          <p id="fortune-quest" class="quest-line" hidden></p>
+        </div>
+        <div class="actions-row">
+          <button id="btn-draw-fortune" type="button" class="btn btn-primary">Hái lộc ngay</button>
+          <button id="btn-save-fortune" type="button" class="btn" disabled>Lưu ảnh quẻ (.PNG)</button>
+        </div>
+      </section>
+
+      <!-- Bảng lời chúc treo lên cây -->
+      <section class="card wall-card" aria-labelledby="wall-title">
+        <div class="card-head">
+          <h2 id="wall-title">🎋 Bảng Lời Chúc Treo Cây</h2>
+          <div class="filter-group" id="wall-filters">
+            <button type="button" class="chip active" data-filter="all">Tất cả</button>
+            <button type="button" class="chip" data-filter="Gia đình">Gia đình</button>
+            <button type="button" class="chip" data-filter="Thầy cô">Thầy cô</button>
+            <button type="button" class="chip" data-filter="Bạn bè">Bạn bè</button>
+            <button type="button" class="chip" data-filter="Học tập &amp; Code">Học tập &amp; Code</button>
+          </div>
+        </div>
+
+        <form id="wall-form" class="wall-form">
+          <input id="wall-author" type="text" maxlength="24" placeholder="Tên bạn" required />
+          <select id="wall-tag" aria-label="Nhóm lời chúc">
+            <option value="Bạn bè">Bạn bè</option>
+            <option value="Gia đình">Gia đình</option>
+            <option value="Thầy cô">Thầy cô</option>
+            <option value="Học tập &amp; Code">Học tập &amp; Code</option>
+          </select>
+          <input id="wall-text" type="text" maxlength="110" placeholder="Ghi 1 lời chúc treo lên cây..." required />
+          <button type="submit" class="btn btn-primary">Ghim</button>
+        </form>
+
+        <ul id="wall-list" class="wall-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal mở bao lì xì khi vào từ link thiệp -->
+  <div id="envelope-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="env-to">
+    <div class="modal-backdrop" id="env-close-bg"></div>
+    <div class="envelope-card">
+      <button id="env-close" type="button" class="icon-close" aria-label="Đóng thiệp">✕</button>
+      <p class="eyebrow">THƯ MỪNG XUÂN ĐINH MÙI 2027</p>
+      <h2 id="env-to">Gửi bạn</h2>
+      <p id="env-msg" class="env-msg"></p>
+      <p id="env-from" class="env-from"></p>
+      <div class="actions-row center">
+        <button id="env-celebrate" type="button" class="btn btn-primary">✦ Bắn pháo mừng thiệp</button>
+        <button id="env-make-mine" type="button" class="btn">Tạo thiệp của riêng bạn</button>
       </div>
     </div>
   </div>
 
-  <canvas id="cardExportCanvas" width="800" height="500" style="display:none;"></canvas>
-
-  <audio id="bgMusic" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2023/01/05/audio_4625115355.mp3" type="audio/mpeg" />
-  </audio>
-
-  <script src="script.js"></script>
+  <!-- Melodía Tết nhẹ bằng Web Audio (không cần file mp3) -->
+  <script src="script.js" defer></script>
 </body>
 </html>
