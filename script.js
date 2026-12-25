@@ -1,554 +1,567 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const CONFIG = {
-    tetDate: new Date("2027-02-06T00:00:00+07:00").getTime()
-  };
+(() => {
+  "use strict";
 
-  const STORAGE_QR_KEY = "tet2027_user_uploaded_qr";
+  // Mốc Giao thừa Mùng 1 Tết Đinh Mùi 2027 (GMT+7)
+  const TET_TARGET = new Date("2027-02-06T00:00:00+07:00").getTime();
+  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const TET_SLIDES = [
+  const WISHES = [
     {
-      scene: "dao",
-      tag: "SẮC XUÂN PHƯƠNG BẮC",
-      title: "Cành Đào Nở Rộ Đón Năm Mới",
-      wish: "Chúc năm Đinh Mùi 2027 tươi mới như cành đào đầu xuân, mọi dự định đều đơm hoa kết trái và ngập tràn niềm vui!"
-    },
-    {
-      scene: "mai",
-      tag: "VÀNG SON NHƯ Ý",
-      title: "Hoa Mai Vàng & Đèn Lồng Đỏ",
-      wish: "Chúc gia đạo bình an, công việc hanh thông, tài lộc gõ cửa từng ngày, cả năm rạng rỡ như ánh đèn lồng ngày Tết!"
-    },
-    {
-      scene: "hoctap",
-      tag: "BỨT PHÁ TRI THỨC",
-      title: "Đầu Xuôi Đuôi Lọt - Vượt Mọi Đề Thi",
-      wish: "Chúc học đâu hiểu sâu, làm bài tự tin, đọc đề là ra hướng giải, điểm số bứt phá và chạm mốc mục tiêu đề ra!"
-    },
-    {
-      scene: "phaohoa",
       tag: "ĐÊM GIAO THỪA",
       title: "Pháo Hoa Rực Rỡ Chào 2027",
-      wish: "Chúc năm mới nhiều cú bứt phá ngoạn mục, mọi khó khăn hóa nhẹ tênh, bước sang trang mới thật nhiều năng lượng tích cực!"
+      text: "Chúc năm mới nhiều cú bứt phá ngoạn mục, mọi khó khăn hóa nhẹ tênh, bước sang trang mới thật nhiều năng lượng tích cực."
+    },
+    {
+      tag: "HỌC TẬP & THI CỬ",
+      title: "Bút Sắc Tâm An",
+      text: "Đề trúng tủ, làm bài mượt tay, giữ vững phong độ qua mọi kỳ kiểm tra và chạm đúng mục tiêu đã đặt ra."
+    },
+    {
+      tag: "ĐỒNG ĐỘI & BẠN BÈ",
+      title: "Keo Nào Cũng Thắng",
+      text: "Chúc hội anh em năm Đinh Mùi gắn kết, ping xanh rì, ý tưởng nào cũng chốt kịp deadline."
+    },
+    {
+      tag: "SỨC KHỎE & BÌNH AN",
+      title: "Đủ Giấc Ngủ • Vững Tinh Thần",
+      text: "Gia đình luôn khỏe mạnh, nhà cửa ấm êm, mỗi ngày đều có lý do để mỉm cười."
     }
   ];
 
-  const FORTUNE_BANK = [
-    {
-      category: "HỌC TẬP & THI CỬ",
-      text: "Năm 2027 học đâu trúng đó, công thức nhớ nằm lòng, kiểm tra làm bài mượt mà, điểm số cao vượt kỳ vọng!"
-    },
-    {
-      category: "HỌC TẬP & THI CỬ",
-      text: "Đầu năm khai bút hanh thông, bài khó gặp đúng dạng đã ôn, giữ vững phong độ từ đầu đến cuối chặng!"
-    },
-    {
-      category: "CÔNG NGHỆ & SÁNG TẠO",
-      text: "Code một phát ăn ngay, ít bug nhiều ý tưởng, máy chạy mát rượi, dự án nào làm ra cũng được đón nhận nhiệt tình!"
-    },
-    {
-      category: "TÀI LỘC & CƠ HỘI",
-      text: "Lộc xuân gõ cửa liên hồi, cơ hội tốt tìm tới đúng lúc, chi tiêu thoải mái mà ví vẫn dày dặn suốt cả năm!"
-    },
-    {
-      category: "TÀI LỘC & CƠ HỘI",
-      text: "Kinh doanh thuận buồm xuôi gió, khách hỏi nhiệt tình, chốt đơn nhẹ nhàng, làm đâu thắng đó!"
-    },
-    {
-      category: "BẠN BÈ & KẾT NỐI",
-      text: "Năm mới gặp nhiều đồng đội ăn ý, đi đâu cũng có người hỗ trợ, tình bạn bền chặt và nhiều kỷ niệm đáng nhớ!"
-    },
-    {
-      category: "GIA ĐÌNH & BÌNH AN",
-      text: "Chúc gia đình luôn đầm ấm, tiếng cười rộn ràng mâm cơm ngày Tết, mọi thành viên đều mạnh khỏe và bình an!"
-    },
-    {
-      category: "SỨC KHỎE & THỂ LỰC",
-      text: "Thể lực dẻo dai, tinh thần sảng khoái, ngủ đủ giấc, vận động sung sức để cân mọi lịch trình trong năm 2027!"
-    },
-    {
-      category: "BỨT PHÁ BẢN THÂN",
-      text: "Dám nghĩ dám làm, bớt trì hoãn, kỷ luật đúng lúc và nghỉ ngơi trọn vẹn — năm 2027 sẽ là phiên bản nâng cấp xịn nhất của bạn!"
-    },
-    {
-      category: "VẬN MAY BẤT NGỜ",
-      text: "Quẻ Đại Cát mở ra nhiều tin vui bất ngờ, đi đường thuận lợi, gặp chuyện khó đều có cách tháo gỡ êm đẹp!"
-    }
+  const FORTUNES = [
+    { level: "THƯỢNG CÁT", heading: "Kim Mã Khai Xuân", desc: "Tư duy sáng, dễ gặp người hỗ trợ đúng lúc; hợp bắt đầu một dự án nhỏ.", quest: "Thử thách: Gửi 1 lời chúc cho người bạn lâu chưa nhắn." },
+    { level: "ĐẠI CÁT", heading: "Đào Nở Đúng Độ", desc: "Vận học tập và thi cử lên rõ rệt nếu giữ nhịp đều mỗi ngày.", quest: "Thử thách: Chụp 1 ảnh bầu trời sáng Mùng 1 để lưu kỷ niệm." },
+    { level: "CÁT LỢI", heading: "Gió Thuận Đầu Năm", desc: "Các mối quan hệ hài hòa, dễ chốt kèo chung với bạn bè.", quest: "Thử thách: Viết 1 mục tiêu duy nhất cho quý I/2027." },
+    { level: "BÌNH AN", heading: "Tĩnh Tại Tích Lũy", desc: "Năm nay hợp dọn gọn nền tảng, bớt ôm đồm và ưu tiên giấc ngủ.", quest: "Thử thách: Dành 15 phút dọn sạch màn hình/bàn học trước Tết." }
   ];
 
-  const LUCKY_AMOUNTS = [1000, 2000, 5000, 6868, 8888, 9999, 10000];
+  const DEFAULT_WALL = [
+    { author: "Minh", tag: "Học tập & Code", text: "Năm 2027 deploy mượt, không bug lúc nửa đêm!" },
+    { author: "Gia đình", tag: "Gia đình", text: "Cả nhà mạnh khỏe, sum vầy đủ đầy." },
+    { author: "Hội 10A9", tag: "Bạn bè", text: "Hẹn nhau đủ mặt sau kỳ nghỉ Tết." }
+  ];
 
-  function updateCountdown() {
-    const now = Date.now();
-    const diff = CONFIG.tetDate - now;
+  // ---------- DOM refs ----------
+  const canvas = document.getElementById("fireworks-canvas");
+  const ctx = canvas.getContext("2d");
+  const comboPill = document.getElementById("combo-pill");
 
-    if (diff <= 0) {
-      document.getElementById("tetStatus").textContent = "🎆 CHÚC MỪNG NĂM MỚI ĐINH MÙI 2027! VẠN SỰ NHƯ Ý! 🎆";
-      ["days", "hours", "minutes", "seconds"].forEach(id => {
-        document.getElementById(id).textContent = "00";
-      });
-      return;
+  const btnBurst = document.getElementById("btn-burst");
+  const btnFx = document.getElementById("btn-fx");
+  const btnSfx = document.getElementById("btn-sfx");
+  const btnMusic = document.getElementById("btn-music");
+
+  // ---------- State ----------
+  let fxEnabled = !REDUCED_MOTION;
+  let sfxEnabled = true;
+  let musicPlaying = false;
+  let tabHidden = false;
+  let lastClickTime = 0;
+  let comboCount = 0;
+  let lastDrawnFortune = null;
+  let wallFilter = "all";
+
+  // ---------- Web Audio nhẹ (không cần file mp3) ----------
+  let audioCtx = null;
+  let musicTimer = null;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audioCtx = new AudioContextClass();
     }
-
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / 1000 / 60) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-
-    document.getElementById("days").textContent = String(d).padStart(2, "0");
-    document.getElementById("hours").textContent = String(h).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-  }
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
-
-  const sceneCanvas = document.getElementById("tetSceneCanvas");
-  const sceneCtx = sceneCanvas ? sceneCanvas.getContext("2d") : null;
-  const slideTagEl = document.getElementById("slideTag");
-  const slideTitleEl = document.getElementById("slideTitle");
-  const slideWishEl = document.getElementById("slideWish");
-  const slideDotsEl = document.getElementById("slideDots");
-
-  let currentSlide = 0;
-
-  function drawFlowerBlossom(ctx, x, y, petalColor, centerColor, scale = 1) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    for (let i = 0; i < 5; i++) {
-      ctx.rotate((Math.PI * 2) / 5);
-      ctx.fillStyle = petalColor;
-      ctx.beginPath();
-      ctx.ellipse(0, -11, 7, 11, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.fillStyle = centerColor;
-    ctx.beginPath();
-    ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawLantern(ctx, x, y, scale = 1) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-
-    ctx.strokeStyle = "#ffd166";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, -45);
-    ctx.lineTo(0, -24);
-    ctx.stroke();
-
-    ctx.fillStyle = "#d91e2a";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 22, 26, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#ffd166";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 10, 26, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffd166";
-    ctx.fillRect(-10, 25, 20, 5);
-    ctx.fillRect(-2, 30, 4, 16);
-    ctx.restore();
-  }
-
-  function renderTetScene(type) {
-    if (!sceneCtx || !sceneCanvas) return;
-    const w = sceneCanvas.width;
-    const h = sceneCanvas.height;
-    sceneCtx.clearRect(0, 0, w, h);
-
-    const bg = sceneCtx.createLinearGradient(0, 0, w, h);
-    if (type === "dao") {
-      bg.addColorStop(0, "#4a0812");
-      bg.addColorStop(1, "#1d0408");
-    } else if (type === "mai") {
-      bg.addColorStop(0, "#5c1608");
-      bg.addColorStop(1, "#210705");
-    } else if (type === "hoctap") {
-      bg.addColorStop(0, "#240919");
-      bg.addColorStop(1, "#120512");
-    } else {
-      bg.addColorStop(0, "#19072b");
-      bg.addColorStop(1, "#2d0710");
-    }
-    sceneCtx.fillStyle = bg;
-    sceneCtx.fillRect(0, 0, w, h);
-
-    const glow = sceneCtx.createRadialGradient(w * 0.72, h * 0.28, 10, w * 0.72, h * 0.28, 120);
-    glow.addColorStop(0, "rgba(255, 226, 153, 0.45)");
-    glow.addColorStop(1, "rgba(255, 209, 102, 0)");
-    sceneCtx.fillStyle = glow;
-    sceneCtx.beginPath();
-    sceneCtx.arc(w * 0.72, h * 0.28, 120, 0, Math.PI * 2);
-    sceneCtx.fill();
-
-    drawLantern(sceneCtx, 82, 74, 0.95);
-    drawLantern(sceneCtx, w - 82, 84, 0.85);
-
-    sceneCtx.strokeStyle = "#5c3324";
-    sceneCtx.lineWidth = 6;
-    sceneCtx.lineCap = "round";
-    sceneCtx.beginPath();
-    sceneCtx.moveTo(20, h - 35);
-    sceneCtx.quadraticCurveTo(180, h - 130, 355, h - 185);
-    sceneCtx.moveTo(155, h - 115);
-    sceneCtx.quadraticCurveTo(235, h - 75, 310, h - 90);
-    sceneCtx.stroke();
-
-    const isMai = type === "mai";
-    const petalColor = isMai ? "#ffd166" : "#ff8fa3";
-    const centerColor = isMai ? "#d91e2a" : "#ffe699";
-
-    const blossoms = [
-      [110, h - 85, 0.9],
-      [185, h - 132, 1.1],
-      [255, h - 158, 1.0],
-      [340, h - 182, 1.15],
-      [235, h - 88, 0.85],
-      [305, h - 92, 0.95]
-    ];
-    blossoms.forEach(([x, y, s]) => drawFlowerBlossom(sceneCtx, x, y, petalColor, centerColor, s));
-
-    const burstCenters = [
-      [385, 72, "#ffd166"],
-      [445, 112, "#ff6b8b"]
-    ];
-    burstCenters.forEach(([cx, cy, col]) => {
-      sceneCtx.strokeStyle = col;
-      sceneCtx.lineWidth = 2;
-      for (let i = 0; i < 12; i++) {
-        const ang = (Math.PI * 2 * i) / 12;
-        sceneCtx.beginPath();
-        sceneCtx.moveTo(cx + Math.cos(ang) * 6, cy + Math.sin(ang) * 6);
-        sceneCtx.lineTo(cx + Math.cos(ang) * 24, cy + Math.sin(ang) * 24);
-        sceneCtx.stroke();
-      }
-    });
-
-    sceneCtx.fillStyle = "rgba(0, 0, 0, 0.42)";
-    sceneCtx.fillRect(0, h - 42, w, 42);
-    sceneCtx.fillStyle = "#ffd166";
-    sceneCtx.font = "bold 17px sans-serif";
-    sceneCtx.textAlign = "center";
-    sceneCtx.fillText("XUÂN ĐINH MÙI 2027 • AN KHANG THỊNH VƯỢNG", w / 2, h - 16);
-  }
-
-  function renderDots() {
-    if (!slideDotsEl) return;
-    slideDotsEl.innerHTML = "";
-    TET_SLIDES.forEach((_, idx) => {
-      const btn = document.createElement("button");
-      btn.className = `dot ${idx === currentSlide ? "active" : ""}`;
-      btn.type = "button";
-      btn.setAttribute("aria-label", `Slide ${idx + 1}`);
-      btn.addEventListener("click", () => showSlide(idx));
-      slideDotsEl.appendChild(btn);
-    });
-  }
-
-  function showSlide(index) {
-    currentSlide = (index + TET_SLIDES.length) % TET_SLIDES.length;
-    const item = TET_SLIDES[currentSlide];
-    if (slideTagEl) slideTagEl.textContent = item.tag;
-    if (slideTitleEl) slideTitleEl.textContent = item.title;
-    if (slideWishEl) slideWishEl.textContent = item.wish;
-    renderTetScene(item.scene);
-    renderDots();
-  }
-
-  document.getElementById("prevSlideBtn")?.addEventListener("click", () => showSlide(currentSlide - 1));
-  document.getElementById("nextSlideBtn")?.addEventListener("click", () => showSlide(currentSlide + 1));
-
-  setInterval(() => {
-    showSlide(currentSlide + 1);
-  }, 6500);
-
-  showSlide(0);
-
-  const modal = document.getElementById("resultModal");
-  const vietQrImg = document.getElementById("vietQrImg");
-  const qrPlaceholder = document.getElementById("qrPlaceholder");
-  const customQrInput = document.getElementById("customQrInput");
-  const removeQrBtn = document.getElementById("removeQrBtn");
-  const qrLabel = document.getElementById("qrLabel");
-  const modalBadge = document.getElementById("modalBadge");
-
-  let currentResult = { name: "Bạn", category: "LỘC XUÂN", fortune: "", amount: 0 };
-
-  function syncQrView(userName) {
-    const savedQr = localStorage.getItem(STORAGE_QR_KEY);
-    if (savedQr) {
-      vietQrImg.src = savedQr;
-      vietQrImg.classList.remove("hidden");
-      qrPlaceholder.classList.add("hidden");
-      removeQrBtn.classList.remove("hidden");
-      qrLabel.textContent = `Mã QR của ${userName} (quét để chuyển lì xì):`;
-    } else {
-      vietQrImg.src = "";
-      vietQrImg.classList.add("hidden");
-      qrPlaceholder.classList.remove("hidden");
-      removeQrBtn.classList.add("hidden");
-      qrLabel.textContent = "Chưa có mã QR nào được tải lên. Bấm nút bên dưới để đưa mã QR của bạn lên:";
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
     }
   }
 
-  document.querySelectorAll(".envelope").forEach(env => {
-    env.addEventListener("click", () => {
-      const rawName = document.getElementById("userNameInput").value.trim();
-      const userName = rawName || "Bạn";
-      const picked = FORTUNE_BANK[Math.floor(Math.random() * FORTUNE_BANK.length)];
-      const randomAmount = LUCKY_AMOUNTS[Math.floor(Math.random() * LUCKY_AMOUNTS.length)];
+  function playFireworkSound(isCombo) {
+    if (!sfxEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
 
-      currentResult = {
-        name: userName,
-        category: picked.category,
-        fortune: picked.text,
-        amount: randomAmount
-      };
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = isCombo ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(isCombo ? 520 : 320, now);
+    osc.frequency.exponentialRampToValueAtTime(70, now + 0.24);
 
-      modalBadge.textContent = `QUẺ ĐẦU NĂM 2027 • ${picked.category}`;
-      document.getElementById("modalGreeting").textContent = `Chúc mừng năm mới, ${userName}!`;
-      document.getElementById("modalFortune").textContent = picked.text;
-      document.getElementById("luckyAmount").textContent = `${randomAmount.toLocaleString("vi-VN")} VNĐ`;
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
 
-      syncQrView(userName);
-
-      modal.classList.remove("hidden");
-      launchBurst(window.innerWidth / 2, window.innerHeight / 3);
-    });
-  });
-
-  customQrInput?.addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    if (file.size > 2 * 1024 * 1024) {
-      alert("Ảnh QR nên dưới 2MB nhé!");
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        localStorage.setItem(STORAGE_QR_KEY, reader.result);
-      } catch (err) {}
-      syncQrView(currentResult.name);
-    };
-    reader.readAsDataURL(file);
-    customQrInput.value = "";
-  });
-
-  removeQrBtn?.addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_QR_KEY);
-    syncQrView(currentResult.name);
-  });
-
-  document.getElementById("closeModal")?.addEventListener("click", () => modal.classList.add("hidden"));
-  document.getElementById("retryBtn")?.addEventListener("click", () => modal.classList.add("hidden"));
-
-  document.getElementById("downloadCardBtn")?.addEventListener("click", () => {
-    const canvas = document.getElementById("cardExportCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    const grad = ctx.createLinearGradient(0, 0, 800, 500);
-    grad.addColorStop(0, "#8f0b13");
-    grad.addColorStop(1, "#3a0408");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 800, 500);
-
-    ctx.strokeStyle = "#ffd166";
-    ctx.lineWidth = 8;
-    ctx.strokeRect(20, 20, 760, 460);
-
-    ctx.fillStyle = "#ffd166";
-    ctx.font = "bold 34px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("CHÚC MỪNG NĂM MỚI ĐINH MÙI 2027", 400, 92);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText(`Gửi tới: ${currentResult.name} (${currentResult.category})`, 400, 148);
-
-    ctx.fillStyle = "#ffe699";
-    ctx.font = "22px sans-serif";
-    wrapText(ctx, currentResult.fortune, 400, 215, 660, 34);
-
-    ctx.fillStyle = "#ffd166";
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillText(`Lộc đầu năm: ${currentResult.amount.toLocaleString("vi-VN")} VNĐ`, 400, 395);
-
-    const link = document.createElement("a");
-    link.download = `Thiep-Tet-2027-${currentResult.name}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  });
-
-  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(" ");
-    let line = "";
-    for (let n = 0; n < words.length; n++) {
-      const testLine = line + words[n] + " ";
-      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-        ctx.fillText(line, x, y);
-        line = words[n] + " ";
-        y += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    ctx.fillText(line, x, y);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.26);
   }
 
-  const bgMusic = document.getElementById("bgMusic");
-  const toggleMusicBtn = document.getElementById("toggleMusic");
-  let isPlaying = false;
+  // Giai điệu pentatonic nhẹ kiểu nhạc xuân
+  const NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33];
+  let noteIdx = 0;
 
-  toggleMusicBtn?.addEventListener("click", async () => {
-    if (!bgMusic) return;
-    if (!isPlaying) {
-      try {
-        await bgMusic.play();
-        isPlaying = true;
-        toggleMusicBtn.textContent = "🎵 Nhạc Tết: BẬT";
-      } catch (err) {
-        toggleMusicBtn.textContent = "🎵 Lỗi nguồn nhạc";
-      }
-    } else {
-      bgMusic.pause();
-      isPlaying = false;
-      toggleMusicBtn.textContent = "🎵 Nhạc Tết: TẮT";
+  function toggleMusic() {
+    ensureAudio();
+    musicPlaying = !musicPlaying;
+    btnMusic.setAttribute("aria-pressed", String(musicPlaying));
+    btnMusic.textContent = musicPlaying ? "♫ Nhạc Tết: BẬT" : "♫ Nhạc Tết: TẮT";
+
+    if (musicTimer) {
+      clearInterval(musicTimer);
+      musicTimer = null;
     }
-  });
+    if (musicPlaying && audioCtx) {
+      musicTimer = setInterval(() => {
+        if (tabHidden) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(NOTES[noteIdx % NOTES.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.03, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.48);
+        noteIdx++;
+      }, 520);
+    }
+  }
 
-  const fwCanvas = document.getElementById("fireworksCanvas");
-  const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
-  let effectsEnabled = true;
-  let particles = [];
-  let petals = [];
+  // ---------- Pháo hoa 2 pha + trail + tự giảm tải ----------
+  const rockets = [];
+  const sparks = [];
+  const MAX_SPARKS = 650;
 
   function resizeCanvas() {
-    if (!fwCanvas) return;
-    fwCanvas.width = window.innerWidth;
-    fwCanvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener("resize", resizeCanvas);
-  resizeCanvas();
 
-  function initPetals() {
-    if (!fwCanvas) return;
-    petals = [];
-    const count = Math.min(35, Math.floor(window.innerWidth / 35));
+  function pickPalette(goldenMode) {
+    if (goldenMode) return ["#ffd166", "#ffb703", "#ff9ebb", "#fff3b0"];
+    const sets = [
+      ["#ff595e", "#ffca3a", "#fff1b6"],
+      ["#ff9f1c", "#ffbf69", "#ff4d6d"],
+      ["#ffd166", "#f77f00", "#fcbf49"]
+    ];
+    return sets[Math.floor(Math.random() * sets.length)];
+  }
+
+  function spawnBurst(targetX, targetY, goldenMode = false) {
+    if (!fxEnabled) return;
+    const startX = targetX + (Math.random() - 0.5) * 80;
+    const startY = window.innerHeight + 10;
+    rockets.push({
+      x: startX,
+      y: startY,
+      tx: targetX,
+      ty: targetY,
+      vy: -11.5 - Math.random() * 3,
+      golden: goldenMode,
+      exploded: false
+    });
+  }
+
+  function explode(x, y, goldenMode) {
+    const isWillow = !goldenMode && Math.random() > 0.55;
+    const count = isWillow ? 52 : 40;
+    const palette = pickPalette(goldenMode);
+
     for (let i = 0; i < count; i++) {
-      petals.push({
-        x: Math.random() * fwCanvas.width,
-        y: Math.random() * fwCanvas.height,
-        r: Math.random() * 4.5 + 3,
-        speedY: Math.random() * 1.1 + 0.6,
-        speedX: Math.random() * 0.8 - 0.4,
-        swing: Math.random() * Math.PI * 2,
-        color: Math.random() > 0.45 ? "#ff8fa3" : "#ffd166"
-      });
-    }
-  }
-  initPetals();
-
-  document.getElementById("toggleFireworks")?.addEventListener("click", (e) => {
-    effectsEnabled = !effectsEnabled;
-    e.currentTarget.textContent = effectsEnabled ? "🎆 Hiệu ứng: BẬT" : "🎆 Hiệu ứng: TẮT";
-    if (!effectsEnabled && fwCtx && fwCanvas) {
-      particles = [];
-      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
-    }
-  });
-
-  document.getElementById("burstNowBtn")?.addEventListener("click", () => {
-    if (!effectsEnabled || !fwCanvas) return;
-    launchBurst(Math.random() * fwCanvas.width * 0.6 + fwCanvas.width * 0.2, fwCanvas.height * 0.25);
-  });
-
-  function launchBurst(x, y) {
-    if (!effectsEnabled) return;
-    const colors = ["#ffd166", "#ff4d6d", "#ff9f1c", "#4dffb8", "#ffffff"];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    for (let i = 0; i < 64; i++) {
-      const angle = (Math.PI * 2 * i) / 64;
-      const speed = Math.random() * 4.6 + 1.8;
-      particles.push({
-        x, y,
+      if (sparks.length >= MAX_SPARKS) sparks.shift();
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const speed = isWillow ? 1.8 + Math.random() * 3.8 : 2.2 + Math.random() * 5.2;
+      sparks.push({
+        x,
+        y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
+        vy: Math.sin(angle) * speed - (isWillow ? 1.2 : 0),
+        gravity: isWillow ? 0.11 : 0.065,
+        drag: isWillow ? 0.965 : 0.955,
         alpha: 1,
-        radius: Math.random() * 2.2 + 2.4,
-        color
+        decay: 0.012 + Math.random() * 0.014,
+        size: goldenMode ? 2.8 : 2.2,
+        color: palette[i % palette.length]
       });
     }
+    playFireworkSound(goldenMode);
   }
 
-  setInterval(() => {
-    if (effectsEnabled && fwCanvas && Math.random() < 0.8) {
-      launchBurst(
-        Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1,
-        Math.random() * fwCanvas.height * 0.45 + 50
-      );
-    }
-  }, 1100);
+  function stepFireworks() {
+    if (!tabHidden) {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(25, 5, 5, 0.22)";
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
-  function animateEffects() {
-    if (fwCtx && fwCanvas) {
-      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      if (fxEnabled) {
+        ctx.globalCompositeOperation = "lighter";
 
-      if (effectsEnabled) {
-        for (const pt of petals) {
-          pt.swing += 0.03;
-          pt.y += pt.speedY;
-          pt.x += pt.speedX + Math.sin(pt.swing) * 0.4;
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          r.x += (r.tx - r.x) * 0.07;
+          r.vy *= 0.985;
 
-          if (pt.y > fwCanvas.height + 10) {
-            pt.y = -10;
-            pt.x = Math.random() * fwCanvas.width;
+          ctx.fillStyle = r.golden ? "#ffd166" : "#ff9f1c";
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (r.y <= r.ty || r.vy >= -2) {
+            explode(r.x, r.ty, r.golden);
+            rockets.splice(i, 1);
           }
-
-          fwCtx.save();
-          fwCtx.globalAlpha = 0.75;
-          fwCtx.fillStyle = pt.color;
-          fwCtx.beginPath();
-          fwCtx.ellipse(pt.x, pt.y, pt.r * 1.2, pt.r * 0.7, pt.swing, 0, Math.PI * 2);
-          fwCtx.fill();
-          fwCtx.restore();
         }
 
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.045;
-          p.alpha -= 0.015;
+          p.alpha -= p.decay;
 
           if (p.alpha <= 0) {
-            particles.splice(i, 1);
+            sparks.splice(i, 1);
             continue;
           }
-
-          fwCtx.globalAlpha = Math.max(0, p.alpha);
-          fwCtx.fillStyle = p.color;
-          fwCtx.beginPath();
-          fwCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          fwCtx.fill();
+          ctx.globalAlpha = Math.max(p.alpha, 0);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
         }
-        fwCtx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
       }
     }
-
-    requestAnimationFrame(animateEffects);
+    requestAnimationFrame(stepFireworks);
   }
-  animateEffects();
-});
+
+  function triggerComboBurst(x, y) {
+    const now = Date.now();
+    comboCount = now - lastClickTime < 1500 ? comboCount + 1 : 1;
+    lastClickTime = now;
+    const isCombo = comboCount >= 3;
+    comboPill.hidden = !isCombo;
+    if (isCombo) comboPill.textContent = `COMBO KIM HOA x${comboCount}`;
+    spawnBurst(x, y, isCombo);
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("button, input, textarea, select, .card, .envelope-card")) return;
+    triggerComboBurst(e.clientX, e.clientY);
+  });
+
+  btnBurst.addEventListener("click", () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    spawnBurst(w * 0.25, h * 0.28, false);
+    setTimeout(() => spawnBurst(w * 0.75, h * 0.24, true), 180);
+    setTimeout(() => spawnBurst(w * 0.5, h * 0.2, true), 360);
+  });
+
+  btnFx.addEventListener("click", () => {
+    fxEnabled = !fxEnabled;
+    btnFx.setAttribute("aria-pressed", String(fxEnabled));
+    btnFx.textContent = fxEnabled ? "✧ Hiệu ứng: BẬT" : "✧ Hiệu ứng: TẮT";
+    if (!fxEnabled) {
+      rockets.length = 0;
+      sparks.length = 0;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  });
+
+  btnSfx.addEventListener("click", () => {
+    sfxEnabled = !sfxEnabled;
+    btnSfx.setAttribute("aria-pressed", String(sfxEnabled));
+    btnSfx.textContent = sfxEnabled ? "♪ Tiếng pháo: BẬT" : "♪ Tiếng pháo: TẮT";
+  });
+
+  btnMusic.addEventListener("click", toggleMusic);
+
+  document.addEventListener("visibilitychange", () => {
+    tabHidden = document.hidden;
+  });
+
+  window.addEventListener("resize", resizeCanvas);
+
+  // ---------- Đếm ngược ----------
+  const elDays = document.getElementById("cd-days");
+  const elHours = document.getElementById("cd-hours");
+  const elMins = document.getElementById("cd-mins");
+  const elSecs = document.getElementById("cd-secs");
+  const elEyebrow = document.getElementById("cd-eyebrow");
+  const elMsg = document.getElementById("cd-message");
+
+  function updateCountdown() {
+    const diff = TET_TARGET - Date.now();
+    if (diff <= 0) {
+      elDays.textContent = "00";
+      elHours.textContent = "00";
+      elMins.textContent = "00";
+      elSecs.textContent = "00";
+      elEyebrow.textContent = "KHOẢNH KHẮC XUÂN ĐINH MÙI 2027";
+      elMsg.textContent = "Chúc Mừng Năm Mới 2027! Bấm Bắn pháo để mở màn năm rực rỡ.";
+      return;
+    }
+    const sec = Math.floor(diff / 1000);
+    const days = Math.floor(sec / 86400);
+    const hours = Math.floor((sec % 86400) / 3600);
+    const mins = Math.floor((sec % 3600) / 60);
+    const secs = sec % 60;
+
+    elDays.textContent = String(days).padStart(2, "0");
+    elHours.textContent = String(hours).padStart(2, "0");
+    elMins.textContent = String(mins).padStart(2, "0");
+    elSecs.textContent = String(secs).padStart(2, "0");
+
+    if (sec <= 60 && sec % 5 === 0 && fxEnabled) {
+      spawnBurst(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.25, true);
+    }
+  }
+
+  // ---------- Góc Xuân carousel ----------
+  let wishIndex = 0;
+  const wishTag = document.getElementById("wish-tag");
+  const wishTitle = document.getElementById("wish-title");
+  const wishText = document.getElementById("wish-text");
+
+  function renderWish() {
+    const w = WISHES[wishIndex];
+    wishTag.textContent = w.tag;
+    wishTitle.textContent = w.title;
+    wishText.textContent = w.text;
+  }
+
+  document.getElementById("wish-prev").addEventListener("click", () => {
+    wishIndex = (wishIndex - 1 + WISHES.length) % WISHES.length;
+    renderWish();
+  });
+  document.getElementById("wish-next").addEventListener("click", () => {
+    wishIndex = (wishIndex + 1) % WISHES.length;
+    renderWish();
+  });
+
+  // ---------- Thiệp lì xì qua link ----------
+  const cardForm = document.getElementById("card-form");
+  const cardTo = document.getElementById("card-to");
+  const cardFrom = document.getElementById("card-from");
+  const cardMsg = document.getElementById("card-msg");
+  const cardStatus = document.getElementById("card-status");
+
+  const modal = document.getElementById("envelope-modal");
+  const envTo = document.getElementById("env-to");
+  const envMsg = document.getElementById("env-msg");
+  const envFrom = document.getElementById("env-from");
+
+  function buildShareUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("to", cardTo.value.trim() || "Bạn");
+    url.searchParams.set("from", cardFrom.value.trim() || "Một người bạn");
+    url.searchParams.set("msg", cardMsg.value.trim() || "Chúc năm Đinh Mùi 2027 rực rỡ, vạn sự như ý!");
+    return url.toString();
+  }
+
+  function openEnvelope(to, from, msg) {
+    envTo.textContent = `Gửi ${to}`;
+    envMsg.textContent = msg;
+    envFrom.textContent = `— Từ ${from}`;
+    modal.hidden = false;
+  }
+
+  function closeEnvelope() {
+    modal.hidden = true;
+  }
+
+  cardForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const link = buildShareUrl();
+    try {
+      await navigator.clipboard.writeText(link);
+      cardStatus.textContent = "Đã copy link thiệp! Gửi thẳng cho bạn bè là mở ra bao lì xì.";
+    } catch {
+      cardStatus.textContent = link;
+    }
+  });
+
+  document.getElementById("card-preview-btn").addEventListener("click", () => {
+    openEnvelope(
+      cardTo.value.trim() || "Bạn",
+      cardFrom.value.trim() || "Một người bạn",
+      cardMsg.value.trim() || "Chúc năm Đinh Mùi 2027 rực rỡ, vạn sự như ý!"
+    );
+  });
+
+  document.getElementById("env-close").addEventListener("click", closeEnvelope);
+  document.getElementById("env-close-bg").addEventListener("click", closeEnvelope);
+  document.getElementById("env-make-mine").addEventListener("click", () => {
+    closeEnvelope();
+    cardTo.focus();
+  });
+  document.getElementById("env-celebrate").addEventListener("click", () => {
+    closeEnvelope();
+    btnBurst.click();
+  });
+
+  // Kiểm tra query khi mở từ link chia sẻ
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("to") || params.get("msg")) {
+    openEnvelope(
+      params.get("to") || "Bạn",
+      params.get("from") || "Một người bạn",
+      params.get("msg") || "Chúc năm mới 2027 bình an, phát đạt!"
+    );
+  }
+
+  // ---------- Hái lộc 1 lần/ngày + xuất ảnh PNG ----------
+  const FORTUNE_KEY = "tet2027_fortune_v1";
+  const elFortuneDate = document.getElementById("fortune-date");
+  const elFortuneLevel = document.getElementById("fortune-level");
+  const elFortuneHeading = document.getElementById("fortune-heading");
+  const elFortuneDesc = document.getElementById("fortune-desc");
+  const elFortuneQuest = document.getElementById("fortune-quest");
+  const btnDrawFortune = document.getElementById("btn-draw-fortune");
+  const btnSaveFortune = document.getElementById("btn-save-fortune");
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  }
+
+  function renderFortune(f) {
+    lastDrawnFortune = f;
+    elFortuneLevel.textContent = f.level;
+    elFortuneHeading.textContent = f.heading;
+    elFortuneDesc.textContent = f.desc;
+    elFortuneQuest.textContent = f.quest;
+    elFortuneQuest.hidden = false;
+    btnSaveFortune.disabled = false;
+  }
+
+  const savedFortune = JSON.parse(localStorage.getItem(FORTUNE_KEY) || "null");
+  if (savedFortune && savedFortune.day === todayKey()) {
+    renderFortune(savedFortune.data);
+    btnDrawFortune.disabled = true;
+    elFortuneDate.textContent = "Đã hái hôm nay";
+  }
+
+  btnDrawFortune.addEventListener("click", () => {
+    const picked = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+    renderFortune(picked);
+    localStorage.setItem(FORTUNE_KEY, JSON.stringify({ day: todayKey(), data: picked }));
+    btnDrawFortune.disabled = true;
+    elFortuneDate.textContent = "Đã hái hôm nay";
+    spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.3, true);
+  });
+
+  btnSaveFortune.addEventListener("click", () => {
+    if (!lastDrawnFortune) return;
+    const c = document.createElement("canvas");
+    c.width = 720;
+    c.height = 960;
+    const g = c.getContext("2d");
+
+    const grad = g.createLinearGradient(0, 0, 0, c.height);
+    grad.addColorStop(0, "#9f1919");
+    grad.addColorStop(1, "#2a0707");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, c.width, c.height);
+
+    g.strokeStyle = "#f7d070";
+    g.lineWidth = 6;
+    g.strokeRect(28, 28, c.width - 56, c.height - 56);
+
+    g.fillStyle = "#f7d070";
+    g.textAlign = "center";
+    g.font = "bold 28px system-ui, sans-serif";
+    g.fillText("LỘC ĐẦU NĂM • ĐINH MÙI 2027", c.width / 2, 130);
+
+    g.font = "bold 46px system-ui, sans-serif";
+    g.fillText(lastDrawnFortune.level, c.width / 2, 240);
+
+    g.fillStyle = "#fff5eb";
+    g.font = "bold 54px system-ui, sans-serif";
+    g.fillText(lastDrawnFortune.heading, c.width / 2, 360);
+
+    g.font = "28px system-ui, sans-serif";
+    g.fillText(lastDrawnFortune.desc.slice(0, 48), c.width / 2, 470);
+    if (lastDrawnFortune.desc.length > 48) {
+      g.fillText(lastDrawnFortune.desc.slice(48), c.width / 2, 512);
+    }
+
+    g.fillStyle = "#f7d070";
+    g.font = "26px system-ui, sans-serif";
+    g.fillText(lastDrawnFortune.quest, c.width / 2, 740);
+
+    const a = document.createElement("a");
+    a.download = "loc-tet-2027.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  });
+
+  // ---------- Bảng lời chúc treo cây ----------
+  const WALL_KEY = "tet2027_wall_v1";
+  const wallList = document.getElementById("wall-list");
+  const wallForm = document.getElementById("wall-form");
+  const wallFilters = document.getElementById("wall-filters");
+
+  function getWallItems() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(WALL_KEY) || "null");
+      return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_WALL;
+    } catch {
+      return DEFAULT_WALL;
+    }
+  }
+
+  function renderWall() {
+    const items = getWallItems().filter((item) => wallFilter === "all" || item.tag === wallFilter);
+    wallList.innerHTML = "";
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "wish-item";
+      const meta = document.createElement("div");
+      meta.className = "wish-meta";
+      meta.textContent = `${item.author} • ${item.tag}`;
+      const p = document.createElement("p");
+      p.textContent = item.text;
+      li.append(meta, p);
+      wallList.appendChild(li);
+    });
+  }
+
+  wallForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const author = document.getElementById("wall-author").value.trim();
+    const tag = document.getElementById("wall-tag").value;
+    const text = document.getElementById("wall-text").value.trim();
+    if (!author || !text) return;
+
+    const current = getWallItems();
+    current.unshift({ author, tag, text });
+    localStorage.setItem(WALL_KEY, JSON.stringify(current.slice(0, 40)));
+    wallForm.reset();
+    renderWall();
+  });
+
+  wallFilters.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    wallFilter = btn.dataset.filter;
+    wallFilters.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+    renderWall();
+  });
+
+  // ---------- Khởi động ----------
+  resizeCanvas();
+  renderWish();
+  renderWall();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  requestAnimationFrame(stepFireworks);
+})();
