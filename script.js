@@ -458,7 +458,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ================= GIEO QUẺ (6 HÀO • 1 QUẺ/NGÀY) =================
-  const fortuneModal = document.getElementById("fortuneModal");
   const fortuneRankEl = document.getElementById("fortuneRank");
   const fortuneMeaningEl = document.getElementById("fortuneMeaning");
   const fortuneDayNoteEl = document.getElementById("fortuneDayNote");
@@ -560,13 +559,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 110);
   }
 
-  document.getElementById("openFortuneBtn")?.addEventListener("click", () => {
-    syncFortuneUi();
-    fortuneModal.classList.remove("hidden");
-  });
+  syncFortuneUi();
   drawFortuneBtn?.addEventListener("click", drawDailyFortune);
-  document.getElementById("closeFortuneModal")?.addEventListener("click", () => fortuneModal.classList.add("hidden"));
-  fortuneModal?.addEventListener("click", (e) => { if (e.target === fortuneModal) fortuneModal.classList.add("hidden"); });
 
   // ================= GỬI LỜI CHÚC + CHỐNG SPAM =================
   const writeModal = document.getElementById("writeModal");
