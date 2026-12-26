@@ -220,6 +220,57 @@ document.addEventListener("DOMContentLoaded", () => {
   loadWishes();
   setInterval(loadWishes, 12000);
 
+  function subscribeRealtimeWishes() {
+    const wsUrl = `${SUPABASE_URL.replace(/^https/, "wss")}/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_KEY)}&vsn=1.0.0`;
+    let socket;
+    let heartbeat;
+    let reconnectTimer;
+
+    const connect = () => {
+      try {
+        socket = new WebSocket(wsUrl);
+      } catch {
+        return;
+      }
+
+      socket.onopen = () => {
+        socket.send(JSON.stringify({
+          topic: "realtime:public:wishes",
+          event: "phx_join",
+          payload: { config: { broadcast: { self: false }, postgres_changes: [{ event: "*", schema: "public", table: "wishes" }] } },
+          ref: "1"
+        }));
+        heartbeat = setInterval(() => {
+          if (socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: "hb" }));
+          }
+        }, 25000);
+      };
+
+      socket.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.event === "postgres_changes") loadWishes();
+        } catch {
+          // Bỏ qua frame không phải JSON
+        }
+      };
+
+      socket.onclose = () => {
+        clearInterval(heartbeat);
+        reconnectTimer = setTimeout(connect, 5000);
+      };
+    };
+
+    connect();
+    window.addEventListener("beforeunload", () => {
+      clearInterval(heartbeat);
+      clearTimeout(reconnectTimer);
+      socket?.close();
+    });
+  }
+  subscribeRealtimeWishes();
+
   // ================= MODAL ĐỌC & GỬI =================
   const readModal = document.getElementById("readModal");
   function openReadModal(wish) {
