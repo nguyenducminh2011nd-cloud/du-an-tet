@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -172,7 +172,13 @@
         </label>
         <label class="field-label">
           <span>Lời chúc</span>
-          <textarea id="messageInput" rows="4" maxlength="260" required></textarea>
+          <div class="preset-chips" role="group" aria-label="Mẫu lời chúc nhanh">
+            <button type="button" class="preset-chip" data-preset="Chúc năm mới Đinh Mùi 2027 vạn sự như ý, sức khỏe dồi dào, bình an ngập tràn!">Vạn sự như ý</button>
+            <button type="button" class="preset-chip" data-preset="Năm mới học tập bứt phá, thi đâu trúng đó, chạm mọi mục tiêu đã đặt ra!">Học tập bứt phá</button>
+            <button type="button" class="preset-chip" data-preset="Chúc gia đình luôn đầm ấm, tiếng cười rộn rã, tài lộc gõ cửa suốt 365 ngày!">Gia đình bình an</button>
+            <button type="button" class="preset-chip" data-preset="Chúc sự nghiệp hanh thông, dự án thuận lợi, mở rộng cơ hội mới rực rỡ!">Sự nghiệp hanh thông</button>
+          </div>
+          <textarea id="messageInput" rows="4" maxlength="260" required placeholder="Tự viết lời chúc của bạn hoặc chọn mẫu nhanh ở trên..."></textarea>
         </label>
         <p id="draftNote" class="meta-text hidden">Đã tự lưu nháp trên máy.</p>
         <p id="formFeedback" class="feedback-text hidden"></p>
@@ -221,6 +227,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
