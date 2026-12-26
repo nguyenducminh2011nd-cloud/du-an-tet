@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -14,6 +14,7 @@
   <header class="top-bar">
     <div class="brand">🌸 TẾT ĐINH MÙI 2027</div>
     <div class="controls">
+      <span id="syncStatusPill" class="status-pill" title="Trạng thái Supabase">● Đang đồng bộ</span>
       <button id="togglePreviewUnlock" class="glass-btn" type="button">🔓 Xem thử mở khóa</button>
       <button id="toggleFireworks" class="glass-btn" type="button">🎆 Hiệu ứng: BẬT</button>
     </div>
@@ -32,6 +33,7 @@
       </div>
 
       <p id="tetStatus" class="status-text">Gửi lời chúc lên cây đào — đúng Giao thừa toàn bộ hoa sẽ tự mở khóa!</p>
+      <p id="previewBanner" class="preview-banner hidden">⚠️ Đang bật chế độ xem thử mở khóa trên máy bạn (khách khác vẫn chờ Giao thừa).</p>
     </section>
 
     <section class="glass-card liquid-glass fortune-section" id="fortuneSection">
@@ -57,10 +59,16 @@
       <div class="tree-header">
         <div>
           <h2>🌸 Cây Hoa Đào Lời Chúc</h2>
-          <p class="desc">Đang có <strong id="wishCount">0</strong> bông hoa lời chúc (hiển thị <strong id="filteredCount">0</strong>). Bấm vào từng bông hoa để xem!</p>
+          <p class="desc">
+            Tổng <strong id="wishCount">0</strong> hoa • Mới 24h: <strong id="freshCount">0</strong> • Hiển thị <strong id="filteredCount">0</strong>.
+          </p>
         </div>
         <div class="tree-actions">
-          <input id="recipientFilterInput" class="filter-input" type="search" maxlength="30" placeholder="Lọc theo người nhận..." aria-label="Lọc theo người nhận" />
+          <div class="chip-group" role="group" aria-label="Bộ lọc nhanh">
+            <button id="filterAllBtn" class="chip-btn is-active" type="button">Tất cả</button>
+            <button id="filterFreshBtn" class="chip-btn" type="button">Mới 24h</button>
+          </div>
+          <input id="recipientFilterInput" class="filter-input" type="search" maxlength="30" placeholder="Tìm người nhận / gửi..." aria-label="Tìm người nhận hoặc người gửi" />
           <button id="clearFilterBtn" class="glass-btn hidden" type="button">✕</button>
           <button id="openWriteBtn" class="primary-btn" type="button">✍️ Gửi lời chúc lên cây</button>
         </div>
@@ -165,8 +173,12 @@
           <span>Lời chúc</span>
           <textarea id="messageInput" rows="4" maxlength="260" required></textarea>
         </label>
+        <p id="draftNote" class="meta-text hidden">Đã tự lưu nháp trên máy.</p>
         <p id="formFeedback" class="feedback-text hidden"></p>
-        <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
+        <div class="form-submit-row">
+          <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
+          <button id="retryWishBtn" class="glass-btn hidden" type="button">↻ Thử lại</button>
+        </div>
       </form>
     </div>
   </div>
@@ -179,12 +191,17 @@
       <p id="readBody" class="fortune-text"></p>
       <p id="readMeta" class="meta-text"></p>
       <div id="readActions" class="modal-actions hidden">
+        <div class="theme-picker" role="group" aria-label="Chọn mẫu thẻ">
+          <button class="theme-chip is-active" type="button" data-theme="crimson">Đỏ son</button>
+          <button class="theme-chip" type="button" data-theme="blossom">Hồng đào</button>
+          <button class="theme-chip" type="button" data-theme="obsidian">Đen vàng</button>
+        </div>
         <button id="copyWishBtn" class="glass-btn" type="button">📋 Sao chép</button>
         <button id="shareCardBtn" class="liquid-btn liquid-btn--primary" type="button">🖼️ Tải thẻ lời chúc</button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
