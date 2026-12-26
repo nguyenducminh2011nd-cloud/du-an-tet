@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const COOLDOWN_STORAGE_KEY = "tet2027_last_wish_at";
   const FORTUNE_STORAGE_KEY = "tet2027_daily_fortune_v1";
   const DRAFT_STORAGE_KEY = "tet2027_wish_draft_v1";
+  const GUIDE_STORAGE_KEY = "tet2027_guide_seen_v1";
 
   const CARD_THEMES = {
     crimson: {
@@ -97,10 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let allWishes = [];
   let activeWish = null;
   let filterQuery = "";
-  let filterMode = "all"; // "all" | "fresh"
+  let filterMode = "all";
   let selectedCardTheme = "crimson";
   let isSubmitting = false;
   let isDrawingFortune = false;
+  let cooldownTimer = null;
 
   const CANOPY_CLUSTERS = [
     [526, 54], [492, 92], [386, 92], [616, 104], [198, 134], [824, 114],
@@ -529,7 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.lineWidth = 4;
     ctx.strokeRect(26, 26, 848, 468);
 
-    // Nhánh đào trang trí góc trên phải & dưới trái
     ctx.strokeStyle = theme.branch;
     ctx.lineWidth = 5;
     ctx.beginPath();
@@ -673,14 +674,60 @@ document.addEventListener("DOMContentLoaded", () => {
   syncFortuneUi();
   drawFortuneBtn?.addEventListener("click", drawDailyFortune);
 
-  // ================= GỬI LỜI CHÚC, NHÁP & CHỐNG SPAM =================
+  // ================= GỬI LỜI CHÚC, NHÁP & COOLDOWN 30S =================
   const writeModal = document.getElementById("writeModal");
   const feedbackEl = document.getElementById("formFeedback");
   const draftNoteEl = document.getElementById("draftNote");
   const retryWishBtn = document.getElementById("retryWishBtn");
+  const submitWishBtn = document.getElementById("submitWishBtn");
   const authorInput = document.getElementById("authorInput");
   const recipientInput = document.getElementById("recipientInput");
   const messageInput = document.getElementById("messageInput");
+
+  function getRemainCooldownSec() {
+    const lastSent = Number(localStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
+    return Math.max(0, Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000));
+  }
+
+  function syncCooldownUi() {
+    const remain = getRemainCooldownSec();
+    if (remain > 0) {
+      if (submitWishBtn && !isSubmitting) {
+        submitWishBtn.disabled = true;
+        submitWishBtn.textContent = `Đợi ${remain}s`;
+      }
+      if (!cooldownTimer) {
+        cooldownTimer = setInterval(() => {
+          const left = getRemainCooldownSec();
+          if (left > 0) {
+            if (submitWishBtn && !isSubmitting) {
+              submitWishBtn.disabled = true;
+              submitWishBtn.textContent = `Đợi ${left}s`;
+            }
+          } else {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            if (submitWishBtn && !isSubmitting) {
+              submitWishBtn.disabled = false;
+              submitWishBtn.textContent = "Treo lên cây";
+            }
+            if (feedbackEl?.textContent?.includes("trước khi treo lời chúc")) {
+              feedbackEl.classList.add("hidden");
+            }
+          }
+        }, 1000);
+      }
+    } else {
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      if (submitWishBtn && !isSubmitting) {
+        submitWishBtn.disabled = false;
+        submitWishBtn.textContent = "Treo lên cây";
+      }
+    }
+  }
 
   function saveDraft() {
     try {
@@ -729,6 +776,7 @@ document.addEventListener("DOMContentLoaded", () => {
     feedbackEl?.classList.add("hidden");
     retryWishBtn?.classList.add("hidden");
     restoreDraft();
+    syncCooldownUi();
     writeModal.classList.remove("hidden");
   });
   document.getElementById("closeWriteModal")?.addEventListener("click", () => writeModal.classList.add("hidden"));
@@ -737,10 +785,10 @@ document.addEventListener("DOMContentLoaded", () => {
   async function submitWishFlow() {
     if (isSubmitting) return;
 
-    const lastSent = Number(localStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
-    const remainSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000);
+    const remainSec = getRemainCooldownSec();
     if (remainSec > 0) {
       showFeedback(`Vui lòng đợi ${remainSec}s trước khi treo lời chúc tiếp theo.`, false);
+      syncCooldownUi();
       return;
     }
 
@@ -753,10 +801,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const spot = WISH_SPOTS[allWishes.length % WISH_SPOTS.length];
-    const btn = document.getElementById("submitWishBtn");
     isSubmitting = true;
-    btn.disabled = true;
-    btn.textContent = "...";
+    submitWishBtn.disabled = true;
+    submitWishBtn.textContent = "...";
     feedbackEl?.classList.add("hidden");
     retryWishBtn?.classList.add("hidden");
 
@@ -780,8 +827,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showFeedback("Gửi thất bại do mạng/máy chủ. Nháp đã được giữ lại.", true);
     } finally {
       isSubmitting = false;
-      btn.disabled = false;
-      btn.textContent = "Treo lên cây";
+      syncCooldownUi();
     }
   }
 
@@ -790,6 +836,43 @@ document.addEventListener("DOMContentLoaded", () => {
     submitWishFlow();
   });
   retryWishBtn?.addEventListener("click", submitWishFlow);
+  syncCooldownUi();
+
+  // ================= HƯỚNG DẪN LẦN ĐẦU =================
+  const guideModal = document.getElementById("guideModal");
+  const openGuideBtn = document.getElementById("openGuideBtn");
+  const closeGuideModal = document.getElementById("closeGuideModal");
+  const dismissGuideBtn = document.getElementById("dismissGuideBtn");
+
+  function openGuide() {
+    guideModal?.classList.remove("hidden");
+  }
+
+  function closeGuide(markSeen = false) {
+    guideModal?.classList.add("hidden");
+    if (markSeen) {
+      try {
+        localStorage.setItem(GUIDE_STORAGE_KEY, "1");
+      } catch {
+        // Bỏ qua nếu chặn localStorage
+      }
+    }
+  }
+
+  openGuideBtn?.addEventListener("click", () => openGuide());
+  closeGuideModal?.addEventListener("click", () => closeGuide(false));
+  dismissGuideBtn?.addEventListener("click", () => closeGuide(true));
+  guideModal?.addEventListener("click", (e) => {
+    if (e.target === guideModal) closeGuide(false);
+  });
+
+  try {
+    if (!localStorage.getItem(GUIDE_STORAGE_KEY)) {
+      openGuide();
+    }
+  } catch {
+    openGuide();
+  }
 
   document.getElementById("togglePreviewUnlock")?.addEventListener("click", (e) => {
     previewUnlocked = !previewUnlocked;
