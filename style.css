@@ -57,7 +57,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Liquid Glass iOS 26 */
 .liquid-glass,
 .liquid-btn,
 .glass-btn,
@@ -229,6 +228,32 @@ body {
   color: #e6ccb2;
 }
 
+.tree-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-input {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.86rem;
+  outline: none;
+  width: 190px;
+}
+
+.filter-input::placeholder {
+  color: rgba(255, 248, 235, 0.65);
+}
+
+.filter-input:focus {
+  border-color: var(--gold-bright);
+}
+
 .full-btn {
   width: 100%;
   margin-top: 6px;
@@ -260,6 +285,15 @@ body {
 
 .wish-flower-node:hover {
   transform: scale(1.22);
+}
+
+@keyframes freshPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 232, 163, 0.65)); }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 209, 102, 1)); }
+}
+
+.wish-flower-node--fresh {
+  animation: freshPulse 2.2s ease-in-out infinite;
 }
 
 .tree-tip {
@@ -342,6 +376,43 @@ body {
   margin-bottom: 14px;
 }
 
+.hexagram-box {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  max-width: 170px;
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 209, 102, 0.28);
+}
+
+.yao-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  height: 8px;
+}
+
+.yao-bar {
+  flex: 1;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd166, #ffe8a3);
+}
+
+.yao-row--yin .yao-bar--gap {
+  flex: 0.32;
+  background: transparent;
+}
+
+.fortune-rank {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
 .wish-form {
   display: flex;
   flex-direction: column;
@@ -378,6 +449,12 @@ body {
   border-color: rgba(255, 232, 163, 0.7);
 }
 
+.feedback-text {
+  font-size: 0.84rem;
+  color: #ffd166;
+  text-align: left;
+}
+
 .fortune-text {
   font-size: 1rem;
   line-height: 1.6;
@@ -391,8 +468,18 @@ body {
   color: #e6ccb2;
 }
 
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
 @media (max-width: 560px) {
   .countdown-grid { grid-template-columns: repeat(2, 1fr); }
   .tree-header { flex-direction: column; align-items: stretch; text-align: center; }
+  .tree-actions { justify-content: center; }
+  .filter-input { width: 100%; max-width: 260px; }
   .tree-tip { font-size: 0.75rem; max-width: 92%; overflow: hidden; text-overflow: ellipsis; }
 }
