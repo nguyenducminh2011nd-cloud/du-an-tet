@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -14,7 +14,6 @@
   <header class="top-bar">
     <div class="brand">🌸 TẾT ĐINH MÙI 2027</div>
     <div class="controls">
-      <button id="openFortuneBtn" class="glass-btn" type="button">🎋 Gieo quẻ</button>
       <button id="togglePreviewUnlock" class="glass-btn" type="button">🔓 Xem thử mở khóa</button>
       <button id="toggleFireworks" class="glass-btn" type="button">🎆 Hiệu ứng: BẬT</button>
     </div>
@@ -33,6 +32,25 @@
       </div>
 
       <p id="tetStatus" class="status-text">Gửi lời chúc lên cây đào — đúng Giao thừa toàn bộ hoa sẽ tự mở khóa!</p>
+    </section>
+
+    <section class="glass-card liquid-glass fortune-section" id="fortuneSection">
+      <div class="fortune-header">
+        <div>
+          <span class="badge">ĐINH MÙI 2027 • 1 QUẺ / NGÀY</span>
+          <h2>🎋 Gieo Quẻ Đầu Năm</h2>
+          <p id="fortuneDayNote" class="desc">Đang kiểm tra lượt gieo hôm nay...</p>
+        </div>
+        <button id="drawFortuneBtn" class="primary-btn" type="button">🎋 Gieo quẻ hôm nay</button>
+      </div>
+
+      <div class="fortune-body-grid">
+        <div id="hexagramLines" class="hexagram-box" aria-hidden="true"></div>
+        <div class="fortune-copy">
+          <p id="fortuneRank" class="fortune-rank">Sẵn sàng gieo quẻ</p>
+          <p id="fortuneMeaning" class="fortune-text">Hệ thống sẽ tung 6 hào mô phỏng và lưu cố định cho hôm nay.</p>
+        </div>
+      </div>
     </section>
 
     <section class="glass-card liquid-glass tree-section">
@@ -167,19 +185,6 @@
     </div>
   </div>
 
-  <div id="fortuneModal" class="modal hidden">
-    <div class="modal-content liquid-glass">
-      <button id="closeFortuneModal" class="close-btn" type="button">&times;</button>
-      <div class="badge">ĐINH MÙI 2027 • 1 QUẺ / NGÀY</div>
-      <h3>Gieo Quẻ Đầu Năm</h3>
-      <div id="hexagramLines" class="hexagram-box" aria-hidden="true"></div>
-      <p id="fortuneRank" class="fortune-rank"></p>
-      <p id="fortuneMeaning" class="fortune-text"></p>
-      <p id="fortuneDayNote" class="meta-text"></p>
-      <button id="drawFortuneBtn" class="liquid-btn liquid-btn--primary full-btn" type="button">🎋 Gieo quẻ hôm nay</button>
-    </div>
-  </div>
-
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
