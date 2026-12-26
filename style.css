@@ -160,6 +160,10 @@ body {
   transform: none;
 }
 
+.submit-cooldown-text {
+  font-variant-numeric: tabular-nums;
+}
+
 .container {
   position: relative;
   z-index: 5;
@@ -242,7 +246,6 @@ body {
   padding: 5px 14px;
 }
 
-/* Ô riêng Gieo quẻ */
 .fortune-section {
   text-align: left;
 }
@@ -582,6 +585,59 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.guide-modal {
+  text-align: left;
+  max-width: 480px;
+}
+
+.guide-modal .badge,
+.guide-modal h3 {
+  text-align: center;
+}
+
+.guide-steps {
+  list-style: none;
+  counter-reset: guide;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.guide-steps li {
+  counter-increment: guide;
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: #fff5e4;
+}
+
+.guide-steps li::before {
+  content: counter(guide);
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #2b070c;
+  background: linear-gradient(160deg, #ffe8a3, #ffd166);
+}
+
+.guide-steps code {
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-weight: 600;
 }
 
 @media (max-width: 640px) {
