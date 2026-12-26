@@ -3,10 +3,68 @@ document.addEventListener("DOMContentLoaded", () => {
   const SUPABASE_KEY = "sb_publishable_o8O08I4ZFykn4f7It54BmA_tr_8lhDq";
   const TET_DATE = new Date("2027-02-06T00:00:00+07:00").getTime();
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const COOLDOWN_MS = 30000;
+  const FRESH_WINDOW_MS = 24 * 60 * 60 * 1000;
+  const COOLDOWN_STORAGE_KEY = "tet2027_last_wish_at";
+  const FORTUNE_STORAGE_KEY = "tet2027_daily_fortune_v1";
+
+  const HEXAGRAM_POOL = [
+    {
+      code: "111111",
+      name: "Quẻ 01 • Càn Vi Thiên",
+      rank: "Đại cát",
+      text: "Năng lượng khởi đầu mạnh mẽ, hợp đặt mục tiêu rõ ràng và giữ nhịp kỷ luật. Tránh nóng vội ở khâu chốt hạ."
+    },
+    {
+      code: "000000",
+      name: "Quẻ 02 • Khôn Vi Địa",
+      rank: "Cát lợi",
+      text: "Hợp tích lũy nền tảng, lắng nghe và phối hợp nhịp nhàng. Lợi về bền bỉ hơn là đánh nhanh."
+    },
+    {
+      code: "101010",
+      name: "Quẻ 63 • Ký Tế",
+      rank: "Thượng cát",
+      text: "Việc đang đi vào guồng, có cơ hội hoàn thành đúng hạn. Càng gần đích càng cần rà soát kỹ chi tiết nhỏ."
+    },
+    {
+      code: "010101",
+      name: "Quẻ 64 • Vị Tế",
+      rank: "Bình hòa",
+      text: "Cục diện còn dang dở để mở ra chu kỳ mới. Chuẩn bị sẵn phương án dự phòng trước khi tăng tốc."
+    },
+    {
+      code: "011110",
+      name: "Quẻ 28 • Đại Quá",
+      rank: "Cảnh tỉnh",
+      text: "Gánh nặng dồn vào một điểm dễ gây quá tải. Chia nhỏ đầu việc và nghỉ đúng lúc để giữ độ sắc bén."
+    },
+    {
+      code: "100110",
+      name: "Quẻ 17 • Tùy",
+      rank: "Cát",
+      text: "Thuận theo thời thế và chọn đúng người đồng hành sẽ bớt hao sức. Giữ nguyên tắc cốt lõi, linh hoạt cách làm."
+    },
+    {
+      code: "110010",
+      name: "Quẻ 25 • Vô Vọng",
+      rank: "Chính đạo",
+      text: "Làm đúng phần việc của mình, không đi đường tắt. Tin vui đến từ sự ổn định chứ không từ may rủi."
+    },
+    {
+      code: "010011",
+      name: "Quẻ 48 • Tỉnh",
+      rank: "Khai minh",
+      text: "Nguồn lực đã có sẵn, quan trọng là biết khơi thông đúng chỗ. Hợp học sâu, sửa gốc và chia sẻ lại."
+    }
+  ];
 
   let previewUnlocked = false;
   let allWishes = [];
+  let activeWish = null;
+  let filterQuery = "";
   let isSubmitting = false;
+  let isDrawingFortune = false;
 
   const CANOPY_CLUSTERS = [
     [526, 54], [492, 92], [386, 92], [616, 104], [198, 134], [824, 114],
@@ -158,25 +216,44 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!res.ok) throw new Error(await res.text());
   }
 
-  // ================= HOA LỜI CHÚC =================
+  // ================= HOA LỜI CHÚC & LỌC =================
   const wishLayer = document.getElementById("wishBlossoms");
   const wishCountEl = document.getElementById("wishCount");
+  const filteredCountEl = document.getElementById("filteredCount");
   const tipEl = document.getElementById("treeHoverTip");
+  const filterInput = document.getElementById("recipientFilterInput");
+  const clearFilterBtn = document.getElementById("clearFilterBtn");
+
+  function isFreshWish(wish) {
+    if (!wish?.created_at) return false;
+    const ts = new Date(wish.created_at).getTime();
+    return Number.isFinite(ts) && (Date.now() - ts) <= FRESH_WINDOW_MS;
+  }
 
   function renderWishBlossoms() {
     if (!wishLayer) return;
     wishLayer.innerHTML = "";
     wishCountEl.textContent = allWishes.length;
     const unlocked = isTetUnlocked();
+    const q = filterQuery.trim().toLowerCase();
 
-    allWishes.forEach((wish, idx) => {
+    const matches = allWishes
+      .map((wish, idx) => ({ wish, idx }))
+      .filter(({ wish }) => !q || String(wish.recipient || "Mọi người").toLowerCase().includes(q));
+
+    if (filteredCountEl) filteredCountEl.textContent = matches.length;
+
+    matches.forEach(({ wish, idx }) => {
       const spot = WISH_SPOTS[idx % WISH_SPOTS.length];
       const ring = Math.floor(idx / WISH_SPOTS.length);
       const cx = spot[0] + ((ring * 23) % 33) - 16;
       const cy = spot[1] + ((ring * 19) % 27) - 13;
+      const fresh = isFreshWish(wish);
 
-      const node = createSvgEl("g", { class: "wish-flower-node" });
-      drawPeachFlower(node, cx, cy, 1.32, idx);
+      const node = createSvgEl("g", {
+        class: fresh ? "wish-flower-node wish-flower-node--fresh" : "wish-flower-node"
+      });
+      drawPeachFlower(node, cx, cy, fresh ? 1.42 : 1.32, idx);
 
       node.appendChild(createSvgEl("line", {
         x1: cx, y1: cy + 8, x2: cx, y2: cy + 23,
@@ -185,17 +262,18 @@ document.addEventListener("DOMContentLoaded", () => {
       node.appendChild(createSvgEl("rect", {
         x: cx - 16, y: cy + 21, width: 32, height: 17, rx: 5,
         fill: unlocked ? "#2b9348" : "#8b1419",
-        stroke: "#ffd166", "stroke-width": "1.3"
+        stroke: fresh ? "#fff3b0" : "#ffd166", "stroke-width": fresh ? "1.8" : "1.3"
       }));
       const txt = createSvgEl("text", {
         x: cx, y: cy + 33, "text-anchor": "middle",
         fill: "#fff8eb", "font-size": "9.5", "font-weight": "700"
       });
-      txt.textContent = unlocked ? "MỞ" : "🔒";
+      txt.textContent = unlocked ? "MỞ" : (fresh ? "MỚI" : "🔒");
       node.appendChild(txt);
 
       node.addEventListener("mouseenter", () => {
-        tipEl.textContent = `${wish.author} → ${wish.recipient || "Mọi người"}`;
+        const tag = fresh ? " • 24h" : "";
+        tipEl.textContent = `${wish.author} → ${wish.recipient || "Mọi người"}${tag}`;
         tipEl.classList.remove("hidden");
       });
       node.addEventListener("mouseleave", () => tipEl.classList.add("hidden"));
@@ -203,6 +281,19 @@ document.addEventListener("DOMContentLoaded", () => {
       wishLayer.appendChild(node);
     });
   }
+
+  filterInput?.addEventListener("input", (e) => {
+    filterQuery = e.target.value;
+    clearFilterBtn?.classList.toggle("hidden", !filterQuery.trim());
+    renderWishBlossoms();
+  });
+
+  clearFilterBtn?.addEventListener("click", () => {
+    filterInput.value = "";
+    filterQuery = "";
+    clearFilterBtn.classList.add("hidden");
+    renderWishBlossoms();
+  });
 
   async function loadWishes() {
     try {
@@ -271,44 +362,254 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   subscribeRealtimeWishes();
 
-  // ================= MODAL ĐỌC & GỬI =================
+  // ================= MODAL ĐỌC, CHIA SẺ THẺ & GỬI =================
   const readModal = document.getElementById("readModal");
+  const readActions = document.getElementById("readActions");
+
   function openReadModal(wish) {
+    activeWish = wish;
     const unlocked = isTetUnlocked();
     document.getElementById("readTitle").textContent = `${wish.author} → ${wish.recipient || "Mọi người"}`;
     if (unlocked) {
-      document.getElementById("readBadge").textContent = "🌸 2027";
+      document.getElementById("readBadge").textContent = isFreshWish(wish) ? "✨ MỚI 24H" : "🌸 2027";
       document.getElementById("readBody").textContent = wish.message;
       const dt = wish.created_at ? new Date(wish.created_at).toLocaleString("vi-VN") : "";
       document.getElementById("readMeta").textContent = dt;
+      readActions?.classList.remove("hidden");
     } else {
       document.getElementById("readBadge").textContent = "🔒 GIAO THỪA";
       document.getElementById("readBody").textContent = "00:00 06/02/2027";
       document.getElementById("readMeta").textContent = "";
+      readActions?.classList.add("hidden");
     }
     readModal.classList.remove("hidden");
   }
   document.getElementById("closeReadModal")?.addEventListener("click", () => readModal.classList.add("hidden"));
   readModal?.addEventListener("click", (e) => { if (e.target === readModal) readModal.classList.add("hidden"); });
 
+  document.getElementById("copyWishBtn")?.addEventListener("click", async () => {
+    if (!activeWish || !isTetUnlocked()) return;
+    const text = `Tết Đinh Mùi 2027 • ${activeWish.author} → ${activeWish.recipient || "Mọi người"}: ${activeWish.message}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copyWishBtn").textContent = "✓ Đã chép";
+      setTimeout(() => { document.getElementById("copyWishBtn").textContent = "📋 Sao chép"; }, 1600);
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn clipboard
+    }
+  });
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let current = "";
+    for (const w of words) {
+      const test = current ? `${current} ${w}` : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  document.getElementById("shareCardBtn")?.addEventListener("click", () => {
+    if (!activeWish || !isTetUnlocked()) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = 900;
+    canvas.height = 520;
+    const ctx = canvas.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 900, 520);
+    grad.addColorStop(0, "#5c0c16");
+    grad.addColorStop(1, "#180307");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 900, 520);
+
+    ctx.strokeStyle = "#ffd166";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(26, 26, 848, 468);
+
+    ctx.fillStyle = "#ffd166";
+    ctx.font = "700 24px 'Be Vietnam Pro', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("🌸 TẾT ĐINH MÙI 2027 • CÂY HOA ĐÀO LỜI CHÚC", 450, 92);
+
+    ctx.fillStyle = "#ffe8a3";
+    ctx.font = "700 32px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText(`${activeWish.author}  →  ${activeWish.recipient || "Mọi người"}`, 450, 165);
+
+    ctx.fillStyle = "#fff8eb";
+    ctx.font = "600 30px 'Be Vietnam Pro', sans-serif";
+    const lines = wrapCanvasText(ctx, `“${activeWish.message}”`, 740).slice(0, 5);
+    lines.forEach((line, i) => ctx.fillText(line, 450, 245 + i * 44));
+
+    ctx.fillStyle = "#e6ccb2";
+    ctx.font = "400 18px 'Be Vietnam Pro', sans-serif";
+    ctx.fillText("Mở khóa Giao thừa 06/02/2027", 450, 462);
+
+    const link = document.createElement("a");
+    link.download = "loi-chuc-tet-2027.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+
+  // ================= GIEO QUẺ (6 HÀO • 1 QUẺ/NGÀY) =================
+  const fortuneModal = document.getElementById("fortuneModal");
+  const fortuneRankEl = document.getElementById("fortuneRank");
+  const fortuneMeaningEl = document.getElementById("fortuneMeaning");
+  const fortuneDayNoteEl = document.getElementById("fortuneDayNote");
+  const hexagramBoxEl = document.getElementById("hexagramLines");
+  const drawFortuneBtn = document.getElementById("drawFortuneBtn");
+
+  function getLocalDateKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function renderHexagram(code) {
+    if (!hexagramBoxEl) return;
+    hexagramBoxEl.innerHTML = "";
+    const bits = String(code || "101010").padEnd(6, "1").slice(0, 6).split("");
+    bits.forEach((bit) => {
+      const row = document.createElement("div");
+      if (bit === "1") {
+        row.className = "yao-row yao-row--yang";
+        const bar = document.createElement("span");
+        bar.className = "yao-bar";
+        row.appendChild(bar);
+      } else {
+        row.className = "yao-row yao-row--yin";
+        const left = document.createElement("span");
+        const gap = document.createElement("span");
+        const right = document.createElement("span");
+        left.className = "yao-bar";
+        gap.className = "yao-bar yao-bar--gap";
+        right.className = "yao-bar";
+        row.append(left, gap, right);
+      }
+      hexagramBoxEl.appendChild(row);
+    });
+  }
+
+  function readSavedFortune() {
+    try {
+      const raw = localStorage.getItem(FORTUNE_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed?.dateKey === getLocalDateKey() && parsed?.fortune) return parsed.fortune;
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncFortuneUi() {
+    const todayKey = getLocalDateKey();
+    const saved = readSavedFortune();
+    if (saved) {
+      renderHexagram(saved.code);
+      fortuneRankEl.textContent = `${saved.name} • ${saved.rank}`;
+      fortuneMeaningEl.textContent = saved.text;
+      fortuneDayNoteEl.textContent = `Quẻ của ngày ${todayKey} — sang ngày mai mới gieo lại.`;
+      if (drawFortuneBtn) {
+        drawFortuneBtn.disabled = true;
+        drawFortuneBtn.textContent = "Đã gieo quẻ hôm nay";
+      }
+    } else {
+      renderHexagram("101010");
+      fortuneRankEl.textContent = "Sẵn sàng gieo quẻ";
+      fortuneMeaningEl.textContent = "Hệ thống sẽ tung 6 hào mô phỏng và lưu cố định cho hôm nay.";
+      fortuneDayNoteEl.textContent = `Ngày ${todayKey} • Còn 1 lượt`;
+      if (drawFortuneBtn) {
+        drawFortuneBtn.disabled = false;
+        drawFortuneBtn.textContent = "🎋 Gieo quẻ hôm nay";
+      }
+    }
+  }
+
+  function drawDailyFortune() {
+    if (isDrawingFortune || readSavedFortune()) return;
+    isDrawingFortune = true;
+    if (drawFortuneBtn) drawFortuneBtn.disabled = true;
+
+    let ticks = 0;
+    const timer = setInterval(() => {
+      ticks += 1;
+      const tempCode = Array.from({ length: 6 }, () => (Math.random() > 0.5 ? "1" : "0")).join("");
+      renderHexagram(tempCode);
+      fortuneRankEl.textContent = `Đang lập hào ${Math.min(ticks, 6)}/6...`;
+
+      if (ticks >= 8) {
+        clearInterval(timer);
+        const picked = HEXAGRAM_POOL[Math.floor(Math.random() * HEXAGRAM_POOL.length)];
+        try {
+          localStorage.setItem(FORTUNE_STORAGE_KEY, JSON.stringify({ dateKey: getLocalDateKey(), fortune: picked }));
+        } catch {
+          // Bỏ qua nếu chặn localStorage
+        }
+        isDrawingFortune = false;
+        syncFortuneUi();
+      }
+    }, 110);
+  }
+
+  document.getElementById("openFortuneBtn")?.addEventListener("click", () => {
+    syncFortuneUi();
+    fortuneModal.classList.remove("hidden");
+  });
+  drawFortuneBtn?.addEventListener("click", drawDailyFortune);
+  document.getElementById("closeFortuneModal")?.addEventListener("click", () => fortuneModal.classList.add("hidden"));
+  fortuneModal?.addEventListener("click", (e) => { if (e.target === fortuneModal) fortuneModal.classList.add("hidden"); });
+
+  // ================= GỬI LỜI CHÚC + CHỐNG SPAM =================
   const writeModal = document.getElementById("writeModal");
-  document.getElementById("openWriteBtn")?.addEventListener("click", () => writeModal.classList.remove("hidden"));
+  const feedbackEl = document.getElementById("formFeedback");
+
+  function showFeedback(msg) {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = msg;
+    feedbackEl.classList.remove("hidden");
+  }
+
+  document.getElementById("openWriteBtn")?.addEventListener("click", () => {
+    feedbackEl?.classList.add("hidden");
+    writeModal.classList.remove("hidden");
+  });
   document.getElementById("closeWriteModal")?.addEventListener("click", () => writeModal.classList.add("hidden"));
   writeModal?.addEventListener("click", (e) => { if (e.target === writeModal) writeModal.classList.add("hidden"); });
 
   document.getElementById("wishForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
-    const author = document.getElementById("authorInput").value.trim();
-    const recipient = document.getElementById("recipientInput").value.trim() || "Mọi người";
-    const message = document.getElementById("messageInput").value.trim();
-    if (!author || !message) return;
+
+    const lastSent = Number(localStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
+    const remainSec = Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000);
+    if (remainSec > 0) {
+      showFeedback(`Vui lòng đợi ${remainSec}s trước khi treo lời chúc tiếp theo.`);
+      return;
+    }
+
+    const author = document.getElementById("authorInput").value.trim().slice(0, 30);
+    const recipient = (document.getElementById("recipientInput").value.trim() || "Mọi người").slice(0, 30);
+    const message = document.getElementById("messageInput").value.trim().slice(0, 260);
+    if (author.length < 2 || message.length < 3) {
+      showFeedback("Nhập ít nhất 2 ký tự người gửi và 3 ký tự lời chúc.");
+      return;
+    }
 
     const spot = WISH_SPOTS[allWishes.length % WISH_SPOTS.length];
     const btn = document.getElementById("submitWishBtn");
     isSubmitting = true;
     btn.disabled = true;
     btn.textContent = "...";
+    feedbackEl?.classList.add("hidden");
 
     try {
       await insertWishApi({
@@ -317,12 +618,14 @@ document.addEventListener("DOMContentLoaded", () => {
         flower_y: Math.round((spot[1] / 600) * 100),
         petal_color: "#ff8fa3"
       });
+      localStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
       document.getElementById("wishForm").reset();
       writeModal.classList.add("hidden");
       await loadWishes();
       launchBurst(window.innerWidth / 2, window.innerHeight / 3);
     } catch (err) {
       console.error(err);
+      showFeedback("Không gửi được lúc này, thử lại sau.");
     } finally {
       isSubmitting = false;
       btn.disabled = false;
