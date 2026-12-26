@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -14,6 +14,7 @@
   <header class="top-bar">
     <div class="brand">🌸 TẾT ĐINH MÙI 2027</div>
     <div class="controls">
+      <button id="openFortuneBtn" class="glass-btn" type="button">🎋 Gieo quẻ</button>
       <button id="togglePreviewUnlock" class="glass-btn" type="button">🔓 Xem thử mở khóa</button>
       <button id="toggleFireworks" class="glass-btn" type="button">🎆 Hiệu ứng: BẬT</button>
     </div>
@@ -38,9 +39,13 @@
       <div class="tree-header">
         <div>
           <h2>🌸 Cây Hoa Đào Lời Chúc</h2>
-          <p class="desc">Đang có <strong id="wishCount">0</strong> bông hoa lời chúc. Bấm vào từng bông hoa để xem!</p>
+          <p class="desc">Đang có <strong id="wishCount">0</strong> bông hoa lời chúc (hiển thị <strong id="filteredCount">0</strong>). Bấm vào từng bông hoa để xem!</p>
         </div>
-        <button id="openWriteBtn" class="primary-btn" type="button">✍️ Gửi lời chúc lên cây</button>
+        <div class="tree-actions">
+          <input id="recipientFilterInput" class="filter-input" type="search" maxlength="30" placeholder="Lọc theo người nhận..." aria-label="Lọc theo người nhận" />
+          <button id="clearFilterBtn" class="glass-btn hidden" type="button">✕</button>
+          <button id="openWriteBtn" class="primary-btn" type="button">✍️ Gửi lời chúc lên cây</button>
+        </div>
       </div>
 
       <div class="tree-stage" id="treeStage">
@@ -70,7 +75,6 @@
 
           <rect x="0" y="0" width="1000" height="600" fill="url(#auraGrad)" />
 
-          <!-- Đèn lồng trang trí 2 bên -->
           <g transform="translate(115, 78)">
             <line x1="0" y1="-78" x2="0" y2="0" stroke="#ffd166" stroke-width="2" />
             <ellipse cx="0" cy="24" rx="22" ry="27" fill="#b5121b" stroke="#ffd166" stroke-width="2" />
@@ -82,14 +86,10 @@
             <line x1="0" y1="51" x2="0" y2="74" stroke="#ffd166" stroke-width="2.5" />
           </g>
 
-          <!-- Bóng đổ & chân đế -->
           <ellipse cx="500" cy="570" rx="185" ry="16" fill="rgba(0,0,0,0.5)" />
           <rect x="372" y="544" width="256" height="16" rx="7" fill="#360e12" stroke="url(#goldGrad)" stroke-width="1.5" />
-
-          <!-- Đất chậu -->
           <ellipse cx="500" cy="476" rx="118" ry="17" fill="#29140e" />
 
-          <!-- Thân & cành đào -->
           <g id="branchesLayer" fill="none" stroke="url(#barkGrad)" stroke-linecap="round" stroke-linejoin="round">
             <path d="M 462 472 Q 418 482, 386 484" stroke-width="11" />
             <path d="M 490 475 Q 465 486, 438 486" stroke-width="8" />
@@ -114,7 +114,6 @@
             <path d="M 504 148 C 546 118, 578 106, 616 104" stroke-width="8" />
           </g>
 
-          <!-- Chậu gốm -->
           <path d="M 374 476 L 626 476 L 600 546 L 400 546 Z" fill="url(#potGrad)" stroke="url(#goldGrad)" stroke-width="3" />
           <rect x="362" y="467" width="276" height="16" rx="6" fill="url(#potGrad)" stroke="url(#goldGrad)" stroke-width="2.5" />
           <circle cx="500" cy="512" r="21" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" />
@@ -148,6 +147,7 @@
           <span>Lời chúc</span>
           <textarea id="messageInput" rows="4" maxlength="260" required></textarea>
         </label>
+        <p id="formFeedback" class="feedback-text hidden"></p>
         <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
       </form>
     </div>
@@ -160,9 +160,26 @@
       <h3 id="readTitle"></h3>
       <p id="readBody" class="fortune-text"></p>
       <p id="readMeta" class="meta-text"></p>
+      <div id="readActions" class="modal-actions hidden">
+        <button id="copyWishBtn" class="glass-btn" type="button">📋 Sao chép</button>
+        <button id="shareCardBtn" class="liquid-btn liquid-btn--primary" type="button">🖼️ Tải thẻ lời chúc</button>
+      </div>
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <div id="fortuneModal" class="modal hidden">
+    <div class="modal-content liquid-glass">
+      <button id="closeFortuneModal" class="close-btn" type="button">&times;</button>
+      <div class="badge">ĐINH MÙI 2027 • 1 QUẺ / NGÀY</div>
+      <h3>Gieo Quẻ Đầu Năm</h3>
+      <div id="hexagramLines" class="hexagram-box" aria-hidden="true"></div>
+      <p id="fortuneRank" class="fortune-rank"></p>
+      <p id="fortuneMeaning" class="fortune-text"></p>
+      <p id="fortuneDayNote" class="meta-text"></p>
+      <button id="drawFortuneBtn" class="liquid-btn liquid-btn--primary full-btn" type="button">🎋 Gieo quẻ hôm nay</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=8"></script>
 </body>
 </html>
