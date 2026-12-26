@@ -683,6 +683,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const authorInput = document.getElementById("authorInput");
   const recipientInput = document.getElementById("recipientInput");
   const messageInput = document.getElementById("messageInput");
+  const presetChips = document.querySelectorAll(".preset-chip");
+
+  function syncPresetActive() {
+    const current = (messageInput?.value || "").trim();
+    presetChips.forEach((chip) => {
+      chip.classList.toggle("is-selected", current === (chip.dataset.preset || "").trim());
+    });
+  }
 
   function getRemainCooldownSec() {
     const lastSent = Number(localStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
@@ -752,7 +760,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function restoreDraft() {
     try {
       const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-      if (!raw) return;
+      if (!raw) {
+        syncPresetActive();
+        return;
+      }
       const d = JSON.parse(raw);
       if (authorInput && !authorInput.value && d.author) authorInput.value = d.author;
       if (recipientInput && !recipientInput.value && d.recipient) recipientInput.value = d.recipient;
@@ -761,9 +772,22 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch {
       // Bỏ qua
     }
+    syncPresetActive();
   }
 
   [authorInput, recipientInput, messageInput].forEach((el) => el?.addEventListener("input", saveDraft));
+
+  presetChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (!messageInput) return;
+      messageInput.value = chip.dataset.preset || "";
+      messageInput.focus();
+      saveDraft();
+      syncPresetActive();
+    });
+  });
+
+  messageInput?.addEventListener("input", syncPresetActive);
 
   function showFeedback(msg, allowRetry = false) {
     if (!feedbackEl) return;
@@ -818,6 +842,7 @@ document.addEventListener("DOMContentLoaded", () => {
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       draftNoteEl?.classList.add("hidden");
       document.getElementById("wishForm").reset();
+      syncPresetActive();
       writeModal.classList.add("hidden");
       await loadWishes();
       launchBurst(window.innerWidth / 2, window.innerHeight / 3);
