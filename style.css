@@ -529,6 +529,37 @@ body {
   color: #ffe8a3;
 }
 
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.preset-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe8a3;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.preset-chip:hover {
+  background: rgba(255, 209, 102, 0.22);
+  border-color: rgba(255, 232, 163, 0.75);
+  transform: translateY(-1px);
+}
+
+.preset-chip.is-selected {
+  background: rgba(255, 209, 102, 0.34);
+  border-color: var(--gold-bright);
+  color: #fffdf7;
+}
+
 .wish-form input,
 .wish-form textarea {
   width: 100%;
