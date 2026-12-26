@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const SUPABASE_URL = "https://ifqphesyjrdbdvalfhbp.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_PgDKhsv-uB2LXe9nEodAVA_pnvcSh5A";
+  const SUPABASE_URL = "https://iuezvuzvnhscxkqdrccp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_o8O08I4ZFykn4f7It54BmA_tr_8lhDq";
   const TET_DATE = new Date("2027-02-06T00:00:00+07:00").getTime();
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -285,27 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderWishBlossoms();
   });
 
-  // ================= NHẠC & PHÁO HOA =================
-  const bgMusic = document.getElementById("bgMusic");
-  const toggleMusicBtn = document.getElementById("toggleMusic");
-  let isPlaying = false;
-  toggleMusicBtn?.addEventListener("click", async () => {
-    if (!bgMusic) return;
-    if (!isPlaying) {
-      try {
-        await bgMusic.play();
-        isPlaying = true;
-        toggleMusicBtn.textContent = "🎵 Nhạc Tết: BẬT";
-      } catch {
-        toggleMusicBtn.textContent = "🎵 Lỗi nguồn nhạc";
-      }
-    } else {
-      bgMusic.pause();
-      isPlaying = false;
-      toggleMusicBtn.textContent = "🎵 Nhạc Tết: TẮT";
-    }
-  });
-
+  // ================= PHÁO HOA & CÁNH ĐÀO =================
   const fwCanvas = document.getElementById("fireworksCanvas");
   const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
   let effectsEnabled = true;
