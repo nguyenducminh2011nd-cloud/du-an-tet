@@ -53,8 +53,25 @@ body {
 
 .controls {
   display: flex;
+  align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.status-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(43, 147, 72, 0.22);
+  border: 1px solid rgba(116, 224, 144, 0.45);
+  color: #c8f7d4;
+}
+
+.status-pill.is-error {
+  background: rgba(181, 18, 27, 0.35);
+  border-color: rgba(255, 143, 163, 0.55);
+  color: #ffd6de;
 }
 
 .liquid-glass,
@@ -214,6 +231,17 @@ body {
   color: #f8e5c2;
 }
 
+.preview-banner {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #ffe8a3;
+  background: rgba(255, 209, 102, 0.14);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  border-radius: 999px;
+  display: inline-block;
+  padding: 5px 14px;
+}
+
 /* Ô riêng Gieo quẻ */
 .fortune-section {
   text-align: left;
@@ -309,6 +337,32 @@ body {
   flex-wrap: wrap;
 }
 
+.chip-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chip-btn,
+.theme-chip {
+  border: none;
+  background: transparent;
+  color: #f8e5c2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-btn.is-active,
+.theme-chip.is-active {
+  background: rgba(255, 209, 102, 0.28);
+  color: #fffdf7;
+}
+
 .filter-input {
   padding: 9px 14px;
   border-radius: 999px;
@@ -317,7 +371,7 @@ body {
   color: #fff;
   font-size: 0.86rem;
   outline: none;
-  width: 190px;
+  width: 195px;
 }
 
 .filter-input::placeholder {
@@ -329,7 +383,13 @@ body {
 }
 
 .full-btn {
-  width: 100%;
+  flex: 1;
+}
+
+.form-submit-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
   margin-top: 6px;
 }
 
@@ -403,7 +463,7 @@ body {
 }
 
 .modal-content {
-  max-width: 440px;
+  max-width: 450px;
   width: 100%;
   position: relative;
   padding: 26px 22px;
@@ -511,6 +571,17 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 14px;
+}
+
+.theme-picker {
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 @media (max-width: 640px) {
