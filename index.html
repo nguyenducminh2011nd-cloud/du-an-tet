@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tết Đinh Mùi 2027 - Cây Hoa Đào Treo Lời Chúc</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -15,6 +15,7 @@
     <div class="brand">🌸 TẾT ĐINH MÙI 2027</div>
     <div class="controls">
       <span id="syncStatusPill" class="status-pill" title="Trạng thái Supabase">● Đang đồng bộ</span>
+      <button id="openGuideBtn" class="glass-btn" type="button">❓ Hướng dẫn</button>
       <button id="togglePreviewUnlock" class="glass-btn" type="button">🔓 Xem thử mở khóa</button>
       <button id="toggleFireworks" class="glass-btn" type="button">🎆 Hiệu ứng: BẬT</button>
     </div>
@@ -176,7 +177,7 @@
         <p id="draftNote" class="meta-text hidden">Đã tự lưu nháp trên máy.</p>
         <p id="formFeedback" class="feedback-text hidden"></p>
         <div class="form-submit-row">
-          <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn" type="submit">Treo lên cây</button>
+          <button id="submitWishBtn" class="liquid-btn liquid-btn--primary full-btn submit-cooldown-text" type="submit">Treo lên cây</button>
           <button id="retryWishBtn" class="glass-btn hidden" type="button">↻ Thử lại</button>
         </div>
       </form>
@@ -202,6 +203,24 @@
     </div>
   </div>
 
-  <script src="script.js?v=10"></script>
+  <div id="guideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-content liquid-glass guide-modal">
+      <button id="closeGuideModal" class="close-btn" type="button" aria-label="Đóng hướng dẫn">&times;</button>
+      <div class="badge">LẦN ĐẦU GHÉ THĂM</div>
+      <h3 id="guideTitle">Hướng Dẫn Nhanh</h3>
+
+      <ol class="guide-steps">
+        <li><strong>Treo lời chúc lên cây:</strong> Bấm <em>Gửi lời chúc lên cây</em>, điền 3 ô (nháp tự lưu). Mỗi máy có cooldown 30s đếm ngược từng giây.</li>
+        <li><strong>Khóa tới Giao thừa:</strong> Hoa sẽ tự mở khóa lúc <code>00:00 06/02/2027</code>. Hoa <strong>Mới 24h</strong> có viền phát sáng nhẹ.</li>
+        <li><strong>Lọc &amp; tìm nhanh:</strong> Dùng nút <em>Tất cả / Mới 24h</em> hoặc ô tìm theo tên người nhận/người gửi.</li>
+        <li><strong>Gieo quẻ đầu năm:</strong> Ở ô riêng phía trên, mỗi ngày gieo 1 quẻ 6 hào và tự lưu lại.</li>
+        <li><strong>Tải thẻ PNG:</strong> Sau khi hoa mở khóa, chọn 1 trong 3 mẫu nền rồi tải ảnh chia sẻ.</li>
+      </ol>
+
+      <button id="dismissGuideBtn" class="liquid-btn liquid-btn--primary full-btn" type="button">Đã hiểu, bắt đầu ngay</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=11"></script>
 </body>
 </html>
